@@ -15,9 +15,9 @@ Next.js (App Router) website with a built-in content editor, using **Supabase** 
    ```sql
    insert into public.admins (email, name) values ('you@univantage.ae', 'Your name');
    ```
-4. **Authentication → Users → Add user → Send invitation** (or create with a password) for each editor email.
+4. **Authentication → Users → Add user → Send invitation** for each editor email. The email link opens a page where they choose their password. Anyone can also use **Set or reset my password** on the sign-in page.
 5. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up", so only invited people can sign in.
-6. **Authentication → URL Configuration**: set *Site URL* to your domain (e.g. `https://www.univantage.ae`) and add `https://www.univantage.ae/admin/auth/callback` to *Redirect URLs*.
+6. **Authentication → URL Configuration**: set *Site URL* to your live address (your `…vercel.app` address until the domain is connected, then `https://www.univantage.ae`) and add `https://YOUR-ADDRESS/admin/auth/callback` and `https://YOUR-ADDRESS/admin/login` to *Redirect URLs*.
 7. **Project Settings → API**: copy the *Project URL* and the *anon public* key for step 2.
 
 ## 2. Vercel (about 5 minutes)
