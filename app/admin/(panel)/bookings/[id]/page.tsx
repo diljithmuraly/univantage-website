@@ -7,7 +7,7 @@ import { money, dateText, FORMS, FORM_KINDS } from '@/lib/account';
 
 export default async function AdminBooking({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('operations');
   const { data: b } = await db
     .from('bookings')
     .select('*, students(*), cohorts(id, name, country, destination_slug, start_date), payments(*), documents(*), signatures(*)')
@@ -54,7 +54,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
                   <input type="hidden" name="id" value={p.id} /><input type="hidden" name="booking" value={b.id} />
                   <div style={{ display: 'flex', gap: 6 }}>
                     <select name="status" defaultValue={p.status}>{['due', 'processing', 'paid', 'waived'].map((x) => <option key={x}>{x}</option>)}</select>
-                    <select name="method" defaultValue={p.method || 'bank_transfer'}>{['bank_transfer', 'payment_link', 'razorpay', 'ccavenue', 'cash', 'other'].map((x) => <option key={x} value={x}>{x.replace('_', ' ')}</option>)}</select>
+                    <select name="method" defaultValue={p.method || 'bank_transfer'}>{['bank_transfer', 'payment_link', 'razorpay', 'ccavenue', 'stripe', 'cash', 'other'].map((x) => <option key={x} value={x}>{x.replace('_', ' ')}</option>)}</select>
                   </div>
                   <input name="gateway_ref" defaultValue={p.gateway_ref || ''} placeholder="Reference (bank or gateway)" />
                   <input name="link_url" defaultValue={p.link_url || ''} placeholder="Payment link for the family (optional)" />

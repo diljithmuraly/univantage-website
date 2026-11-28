@@ -4,7 +4,7 @@ import { setSchoolStatus } from '../../ops-actions';
 import { dateText } from '@/lib/account';
 
 export default async function Schools() {
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('operations');
   const { data: schools } = await db.from('schools').select('*, school_members(user_id, job_title), bookings(id)').order('created_at', { ascending: false });
   const ids = (schools || []).flatMap((s) => (s.school_members as { user_id: string }[]).map((m) => m.user_id));
   const { data: people } = ids.length ? await db.from('profiles').select('id, full_name, phone').in('id', ids) : { data: [] };

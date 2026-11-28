@@ -7,6 +7,10 @@
     "href": "/#destinations"
    },
    {
+    "label": "Find your program",
+    "href": "/find-your-program"
+   },
+   {
     "label": "The experience",
     "href": "/#experience"
    },
@@ -67,6 +71,13 @@
    "eyebrow": "PLAN YOUR SUMMER",
    "title": "Your summer abroad.",
    "thanks": "Thank you. An adviser will be in touch within one working day."
+  },
+  "alertEmail": "",
+  "social": {
+   "instagram": "",
+   "youtube": "",
+   "facebook": "",
+   "linkedin": ""
   }
  },
  "home": {
@@ -483,5 +494,22 @@
   ],
   "schoolWelcome": "Track your students, share your invite link and keep families informed.",
   "teacherRule": 10
+ },
+ "gallery": {
+  "seoTitle": "Past programs: photos and films | Summer Abroad by Univantage",
+  "eyebrow": "FROM OUR JOURNEYS",
+  "title": "Moments that\n*travel home.*",
+  "text": "Photos and films from earlier Univantage programs: campuses, capstone presentations, city days and new friendships.",
+  "videos": [],
+  "photos": [],
+  "instagramNote": "Follow along on Instagram for more."
+ },
+ "partners": {
+  "seoTitle": "Partner schools | Summer Abroad by Univantage",
+  "eyebrow": "SCHOOLS WE WORK WITH",
+  "title": "Trusted by schools\n*across the region.*",
+  "text": "Schools from our IOF and Meccademia India Olympiad networks travel with us. Schools can reserve places for a whole cohort, with a coordinator account to follow every student.",
+  "schools": [],
+  "cta": "Register your school"
  }
 }

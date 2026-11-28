@@ -6,7 +6,7 @@ import { requireAdmin, saveDestination } from '../../../actions';
 
 export default async function EditDestination({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('content');
   const { data } = await db.from('destinations').select('slug, sort, published, data').eq('slug', slug).maybeSingle();
   if (!data) notFound();
   const d = data.data as { name?: string };

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { useUi } from './ui';
+import { sendLead as send } from '@/lib/lead-client';
 
 type Props = {
   countryName: string;
@@ -12,10 +13,6 @@ type Props = {
   enquiry: { eyebrow: string; title: string; thanks: string };
 };
 
-async function send(payload: Record<string, unknown>) {
-  const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Something went wrong');
-}
 
 function Shell({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
   useEffect(() => {

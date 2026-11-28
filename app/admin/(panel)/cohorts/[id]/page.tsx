@@ -10,7 +10,7 @@ const CURRENCY: Record<string, string> = { IN: 'INR', AE: 'AED', NP: 'USD', LK: 
 export default async function EditCohort({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('operations');
   const { data: dests } = await db.from('destinations').select('slug, data').order('sort');
   const isNew = id === 'new';
   const { data: c } = isNew ? { data: null } : await db.from('cohorts').select('*').eq('id', id).maybeSingle();

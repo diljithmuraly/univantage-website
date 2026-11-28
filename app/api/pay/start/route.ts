@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { serverClient, serviceClient } from '@/lib/supabase';
-import { gatewayFor, razorpayOrder } from '@/lib/payments';
+import { gatewayFor, razorpayOrder, stripeCheckout } from '@/lib/payments';
 import { getContent } from '@/lib/content';
 import { money } from '@/lib/account';
 
@@ -39,6 +39,11 @@ export async function POST(req: NextRequest) {
     if (gateway === 'ccavenue') {
       await serviceClient().from('payments').update({ gateway_order: reference }).eq('id', p.id);
       return NextResponse.json({ gateway: 'redirect', url: `/api/pay/ccavenue/redirect?p=${p.id}` });
+    }
+    if (gateway === 'stripe') {
+      const session = await stripeCheckout({ amount: Number(p.amount), currency: p.currency, label: `${p.label} · ${b.students?.full_name} · ${b.ref}`, paymentId: p.id, bookingId: b.id, email: auth.user.email || undefined, origin: req.nextUrl.origin });
+      await serviceClient().from('payments').update({ gateway_order: session.id }).eq('id', p.id);
+      return NextResponse.json({ gateway: 'redirect', url: session.url });
     }
     const { countries } = await getContent();
     const country = countries.find((c) => c.code === b.cohorts?.country) || countries[0];

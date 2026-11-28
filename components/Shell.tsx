@@ -78,6 +78,15 @@ export default async function Shell({ site, country, destinations, children, sol
           <a href="#top" className="small">Back to the beginning</a>
         </div>
       </section>
+      <nav className="site-footer" aria-label="More" style={{ borderTop: '1px solid var(--line)', fontSize: 13, justifyContent: 'flex-start', gap: '14px 30px' }}>
+        <Link href="/find-your-program">Find your program</Link>
+        <Link href="/gallery">Gallery</Link>
+        <Link href="/partner-schools">Partner schools</Link>
+        <Link href="/care-and-safety">Care &amp; safety</Link>
+        <Link href="/account">Sign in</Link>
+        <Link href="/account/register">Register your school</Link>
+        {Object.entries(g.social || {}).filter(([, v]) => v).map(([k, v]) => <a key={k} href={v as string} target="_blank" rel="noopener">{k[0].toUpperCase() + k.slice(1)} ↗</a>)}
+      </nav>
       <footer className="site-footer">
         {g.footer.map((f, i) => <span key={i}>{f}</span>)}
         <span>{g.address}</span>

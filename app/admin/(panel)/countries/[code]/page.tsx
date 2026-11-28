@@ -6,7 +6,7 @@ import countryDefaults from '@/content/defaults/countries.json';
 
 export default async function EditCountry({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('content');
   const { data } = await db.from('countries').select('code, data').eq('code', code).maybeSingle();
   if (!data) notFound();
   const d = data.data as { name?: string };

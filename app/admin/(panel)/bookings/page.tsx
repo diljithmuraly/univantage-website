@@ -12,7 +12,7 @@ type Row = {
 
 export default async function Bookings({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('operations');
   let q = db.from('bookings').select('id, ref, status, visa_status, currency, total, created_at, students(full_name, grade), cohorts!inner(name, country, destination_slug), payments(amount, status), documents(kind, status), signatures(form)').order('created_at', { ascending: false }).limit(500);
   if (sp.status) q = q.eq('status', sp.status);
   if (sp.country) q = q.eq('cohorts.country', sp.country);

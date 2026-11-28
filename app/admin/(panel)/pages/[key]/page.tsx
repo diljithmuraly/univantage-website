@@ -10,7 +10,7 @@ export default async function EditPage({ params }: { params: Promise<{ key: stri
   const { key } = await params;
   const schema = SITE_SCHEMAS[key];
   if (!schema) notFound();
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('content');
   const { data } = await db.from('site_content').select('data').eq('key', key).maybeSingle();
   const initial = { ...(siteDefaults as Record<string, object>)[key], ...((data?.data as object) || {}) };
   return (

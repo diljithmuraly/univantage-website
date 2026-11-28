@@ -1,10 +1,13 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { serviceClient } from './supabase';
+import { onPaid, safely } from './notify';
 
 /** Which way a family pays, by currency and by which gateway keys are configured. */
-export function gatewayFor(currency: string): 'razorpay' | 'ccavenue' | 'manual' {
+export function gatewayFor(currency: string): 'razorpay' | 'ccavenue' | 'stripe' | 'manual' {
   if (currency === 'INR' && process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) return 'razorpay';
   if (currency === 'AED' && process.env.CCAVENUE_MERCHANT_ID && process.env.CCAVENUE_ACCESS_CODE && process.env.CCAVENUE_WORKING_KEY) return 'ccavenue';
+  // Stripe covers USD (Nepal, Sri Lanka, Bhutan, international) and any currency without its own gateway
+  if (process.env.STRIPE_SECRET_KEY) return 'stripe';
   return 'manual';
 }
 
@@ -22,6 +25,7 @@ export async function markPaid(paymentId: string, method: string, ref: string, a
   if (amountPaid !== undefined && Math.abs(Number(p.amount) - amountPaid) > 0.5) throw new Error(`Amount mismatch for ${paymentId}`);
   await db.from('payments').update({ status: 'paid', method, gateway_ref: ref, paid_at: new Date().toISOString(), recorded_by: method }).eq('id', paymentId);
   await db.from('bookings').update({ status: 'confirmed' }).eq('id', p.booking_id).eq('status', 'reserved');
+  await safely(() => onPaid(paymentId));
   return p;
 }
 
@@ -66,3 +70,36 @@ export function ccDecrypt(hex: string) {
 
 export const CCAVENUE_URL = () =>
   process.env.CCAVENUE_URL || 'https://secure.ccavenue.ae/transaction/transaction.do?command=initiateTransaction';
+
+// Stripe ---------------------------------------------------------------------------------
+const STRIPE_API = () => process.env.STRIPE_API_URL || 'https://api.stripe.com/v1';
+
+export async function stripeCheckout(o: { amount: number; currency: string; label: string; paymentId: string; bookingId: string; email?: string; origin: string }) {
+  const f = new URLSearchParams({
+    mode: 'payment',
+    'line_items[0][quantity]': '1',
+    'line_items[0][price_data][currency]': o.currency.toLowerCase(),
+    'line_items[0][price_data][unit_amount]': String(Math.round(o.amount * 100)),
+    'line_items[0][price_data][product_data][name]': o.label.slice(0, 120),
+    'metadata[payment_id]': o.paymentId,
+    'payment_intent_data[metadata][payment_id]': o.paymentId,
+    success_url: `${o.origin}/account/bookings/${o.bookingId}?paid=1`,
+    cancel_url: `${o.origin}/account/bookings/${o.bookingId}?payment=failed`
+  });
+  if (o.email) f.set('customer_email', o.email);
+  const res = await fetch(`${STRIPE_API()}/checkout/sessions`, { method: 'POST', headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json?.error?.message || 'Stripe checkout failed');
+  return json as { id: string; url: string };
+}
+
+/** Verifies Stripe's webhook signature (t=…,v1=…) without the Stripe library. */
+export function stripeWebhookOk(body: string, header: string, toleranceSec = 300) {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!secret || !header) return false;
+  const parts = Object.fromEntries(header.split(',').map((kv) => kv.split('=') as [string, string]));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) > toleranceSec) return false;
+  const expected = createHmac('sha256', secret).update(`${t}.${body}`).digest('hex');
+  return header.split(',').filter((kv) => kv.startsWith('v1=')).some((kv) => safeEqual(expected, kv.slice(3)));
+}

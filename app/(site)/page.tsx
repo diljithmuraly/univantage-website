@@ -2,12 +2,15 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import Shell from '@/components/Shell';
 import { FilmFrame, Marquee } from '@/components/Interactive';
+import YouTube from '@/components/YouTube';
 import { getPageData, getContent } from '@/lib/content';
 import { rich } from '@/lib/rich';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getContent();
-  return { title: site.home.seoTitle, description: site.home.seoDescription };
+  return { title: site.home.seoTitle, description: site.home.seoDescription, alternates: { canonical: '/' }, openGraph: { title: site.home.seoTitle, description: site.home.seoDescription, url: '/' } };
 }
 
 export default async function Home() {
@@ -15,6 +18,14 @@ export default async function Home() {
   const h = site.home;
   return (
     <Shell site={site} country={country} destinations={destinations}>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'EducationalOrganization',
+        name: 'Univantage',
+        url: SITE_URL,
+        logo: `${SITE_URL}/media/logo-ink.png`,
+        sameAs: Object.values(site.global.social || {}).filter(Boolean)
+      }} />
       <section className="hero">
         <video className="hero-media" src={h.hero.video} poster={h.hero.poster} autoPlay muted loop playsInline aria-label="Film of the destinations" />
         <div className="hero-shade" />
@@ -99,6 +110,25 @@ export default async function Home() {
         </div>
       </section>
 
+      {(site.gallery.videos.length > 0 || site.gallery.photos.length > 0) && (
+        <section className="sec" style={{ paddingTop: 110 }}>
+          <div className="row" style={{ marginBottom: 40 }}>
+            <div><p className="eyebrow">{site.gallery.eyebrow}</p><h2 className="serif h3">{rich(site.gallery.title)}</h2></div>
+            <span style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
+              <Link className="textlink" href="/gallery">See all photos and films</Link>
+              {site.global.social?.instagram && <a className="textlink" href={site.global.social.instagram} target="_blank" rel="noopener">Instagram ↗</a>}
+              {site.global.social?.youtube && <a className="textlink" href={site.global.social.youtube} target="_blank" rel="noopener">YouTube ↗</a>}
+            </span>
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+            {(site.gallery.videos as { youtube: string; title: string }[]).slice(0, 1).map((v, i) => <YouTube key={i} url={v.youtube} title={v.title} />)}
+            {(site.gallery.photos as { image: string; caption: string }[]).slice(0, site.gallery.videos.length ? 2 : 3).map((p, i) => (
+              <img key={i} src={p.image} alt={p.caption || ''} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 22 }} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="sec dark center on-dark" style={{ padding: '110px 6%' }}>
         <p className="eyebrow">{h.quote.eyebrow}</p>
         <h2 className="serif h2" style={{ marginBottom: 40 }}>{rich(h.quote.title)}</h2>
@@ -110,6 +140,7 @@ export default async function Home() {
           <p className="eyebrow">{h.collection.eyebrow}</p>
           <h2 className="serif h1" style={{ marginBottom: 30 }}>{rich(h.collection.title)}</h2>
           <p className="muted" style={{ margin: 0 }}>{rich(h.collection.text)}</p>
+          <Link href="/find-your-program" className="textlink" style={{ display: 'inline-block', marginTop: 28 }}>Not sure? Find your program in one minute →</Link>
         </div>
         <div style={{ position: 'relative' }}>
           {destinations.map((d) => (

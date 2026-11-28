@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { requireAdmin, createDestination } from '../../actions';
 
 export default async function Destinations() {
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('content');
   const { data } = await db.from('destinations').select('slug, sort, published, data, updated_at, updated_by').order('sort');
   return (
     <>

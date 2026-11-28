@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { serverClient } from '@/lib/supabase';
 
-const COLS = ['created_at', 'kind', 'status', 'country', 'name', 'email', 'phone', 'role', 'interest', 'city', 'slot', 'message', 'notes'] as const;
+const COLS = ['created_at', 'kind', 'status', 'country', 'name', 'email', 'phone', 'role', 'interest', 'city', 'slot', 'message', 'notes', 'utm_source', 'utm_medium', 'utm_campaign', 'landing'] as const;
 const cell = (v: unknown) => {
   let s = v === null || v === undefined ? '' : String(v);
   if (/^[=+\-@]/.test(s)) s = `'${s}`; // stop spreadsheet formula injection
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   for (const k of ['kind', 'status', 'country'] as const) { const v = sp.get(k); if (v) q = q.eq(k, v); }
   const { data, error } = await q;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  const csv = [COLS.join(','), ...(data || []).map((r) => COLS.map((c) => cell(r[c])).join(','))].join('\n');
+  const csv = [COLS.join(','), ...(data || []).map((r) => COLS.map((c) => cell(c in r ? r[c as keyof typeof r] : (r.campaign || {})[c])).join(','))].join('\n');
   return new NextResponse('﻿' + csv, {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="enquiries-${new Date().toISOString().slice(0, 10)}.csv"` }
   });

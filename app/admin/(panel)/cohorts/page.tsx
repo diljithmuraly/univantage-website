@@ -3,7 +3,7 @@ import { requireAdmin } from '../../actions';
 import { money, dateText } from '@/lib/account';
 
 export default async function Cohorts() {
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('operations');
   const [{ data: cohorts }, { data: seats }] = await Promise.all([
     db.from('cohorts').select('*').order('start_date', { nullsFirst: false }),
     db.rpc('cohort_seats')

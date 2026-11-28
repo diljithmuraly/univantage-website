@@ -1,4 +1,6 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, after, type NextRequest } from 'next/server';
+import { onEnquiry, safely } from '@/lib/notify';
+import { getContent } from '@/lib/content';
 import { COUNTRY_HEADER } from '@/lib/country';
 import { hasSupabase, publicClient } from '@/lib/supabase';
 
@@ -26,7 +28,8 @@ export async function POST(req: NextRequest) {
     city: str(body.city, 80),
     slot: str(body.slot, 200),
     message: str(body.message, 2000),
-    details: { grade: str(body.grade, 20), channel: str(body.channel, 40), page: str(body.page, 200) }
+    details: { grade: str(body.grade, 20), channel: str(body.channel, 40), page: str(body.page, 200) },
+    campaign: Object.fromEntries(Object.entries((body.campaign as Record<string, unknown>) || {}).filter(([k]) => /^(utm_[a-z]+|gclid|fbclid|landing|referrer)$/.test(k)).map(([k, v]) => [k, str(v, 200)]))
   };
   if (!row.name || (!row.email && !row.phone)) {
     return NextResponse.json({ error: 'Please add your name and a way to reach you.' }, { status: 422 });
@@ -39,6 +42,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, stored: false });
   }
   const { error } = await publicClient().from('enquiries').insert(row);
+  if (!error) after(async () => { const { site } = await getContent(); await safely(() => onEnquiry(row, site.global.alertEmail)); });
   if (error) {
     console.error('Enquiry insert failed', error);
     return NextResponse.json({ error: 'We could not send that just now. Please try WhatsApp.' }, { status: 500 });

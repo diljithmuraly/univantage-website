@@ -6,6 +6,8 @@ import { DatesFees } from '@/components/Interactive';
 import { OpenButton } from '@/components/ui';
 import { getContent, getPageData, feeFor } from '@/lib/content';
 import { rich, plain } from '@/lib/rich';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site-url';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -13,7 +15,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const { destinations } = await getContent();
   const d = destinations.find((x) => x.slug === slug);
-  return d ? { title: d.data.seoTitle, description: plain(d.data.overview.text).slice(0, 160) } : {};
+  if (!d) return {};
+  const description = plain(d.data.overview.text).slice(0, 160);
+  const image = d.data.hero.image || d.data.cardImage;
+  return {
+    title: d.data.seoTitle,
+    description,
+    alternates: { canonical: `/destinations/${slug}` },
+    openGraph: { title: d.data.seoTitle, description, url: `/destinations/${slug}`, images: image ? [{ url: image }] : undefined }
+  };
 }
 
 export default async function DestinationPage({ params }: Params) {
@@ -28,6 +38,17 @@ export default async function DestinationPage({ params }: Params) {
 
   return (
     <Shell site={site} country={country} destinations={destinations}>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: `${d.name}: ${plain(d.subject || '')}`.replace(/: $/, ''),
+        description: plain(d.overview.text).slice(0, 300),
+        url: `${SITE_URL}/destinations/${slug}`,
+        image: (d.hero.image || d.cardImage) ? SITE_URL + (d.hero.image || d.cardImage) : undefined,
+        educationalLevel: 'Grades 9–12',
+        provider: { '@type': 'Organization', name: 'Univantage', url: SITE_URL },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'onsite', location: { '@type': 'Place', name: `${plain(d.university || '')}, ${plain(d.city || d.name)}` }, duration: 'P10D' }
+      }} />
       <section className="hero">
         {d.hero.video ? (
           <video className="hero-media" src={d.hero.video} poster={d.hero.image} autoPlay muted loop playsInline aria-label={d.hero.alt} style={{ objectPosition: d.hero.position }} />
@@ -113,6 +134,23 @@ export default async function DestinationPage({ params }: Params) {
           </div>
         </div>
       </section>
+
+      {((d as { faculty?: unknown[] }).faculty || []).length > 0 && (
+        <section className="sec" style={{ borderTop: '1px solid var(--line)' }}>
+          <p className="eyebrow">MEET THE FACULTY</p>
+          <h2 className="serif h3" style={{ marginBottom: 50 }}>Learn from<br /><em>{d.university}.</em></h2>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 28 }}>
+            {((d as { faculty?: { name: string; title: string; photo: string; bio: string }[] }).faculty || []).map((f, i) => (
+              <div key={i} style={{ display: 'grid', gap: 10 }}>
+                {f.photo && <img src={f.photo} alt={f.name} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: 18, filter: 'grayscale(.2)' }} />}
+                <span className="serif" style={{ fontSize: 28 }}>{f.name}</span>
+                <span className="small" style={{ color: 'var(--bronze)' }}>{f.title}</span>
+                {f.bio && <span className="muted" style={{ fontSize: 14, lineHeight: 1.6 }}>{f.bio}</span>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="dates" className="sec">
         <div className="center" style={{ marginBottom: 70 }}>

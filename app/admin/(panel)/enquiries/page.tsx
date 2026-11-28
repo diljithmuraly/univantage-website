@@ -6,7 +6,7 @@ const STATUSES = ['new', 'contacted', 'booked', 'closed'];
 
 export default async function Enquiries({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('enquiries');
   let q = db.from('enquiries').select('*').order('created_at', { ascending: false }).limit(300);
   if (sp.kind) q = q.eq('kind', sp.kind);
   if (sp.status) q = q.eq('status', sp.status);
@@ -46,7 +46,8 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
                 {e.slot && <>Slot: {e.slot}<br /></>}
                 {e.details?.grade && <>{e.details.grade}<br /></>}
                 {e.details?.channel && <>By {e.details.channel}<br /></>}
-                {e.message && <em style={{ color: 'var(--muted)' }}>“{e.message}”</em>}
+                {e.message && <em style={{ color: 'var(--muted)' }}>“{e.message}”<br /></em>}
+                {e.campaign && Object.keys(e.campaign).length > 0 && <span className="a-pill">{[e.campaign.utm_source, e.campaign.utm_campaign].filter(Boolean).join(' · ') || (e.campaign.gclid ? 'Google Ads' : e.campaign.fbclid ? 'Meta Ads' : e.campaign.referrer ? new URL(e.campaign.referrer).hostname : e.campaign.landing)}</span>}
               </td>
               <td>
                 <form action={updateEnquiry} style={{ display: 'grid', gap: 6 }}>

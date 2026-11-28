@@ -116,3 +116,34 @@ public/media/          starting photos, films and logos
 A booking becomes **confirmed** automatically when its first payment is received. Payment confirmations are checked with the gateway's signature, and the amount must match.
 
 **Not included yet:** automatic emails or WhatsApp messages when updates are posted (updates appear in accounts), and Nepal/Sri Lanka/Bhutan card payments (USD gateway to be chosen).
+
+## Phase 3: notifications, reminders, finder, ad pages, gallery, SEO, Stripe, staff roles
+
+**1. Database.** In Supabase → SQL Editor run `supabase/phase3.sql`, then `supabase/seed.sql` again (it only adds what is missing). Existing staff become *owners*.
+
+**2. Staff roles** (Editor → Staff & access, owners only):
+
+| Role | Can use |
+|---|---|
+| Owner | Everything, including adding/removing staff |
+| Editor | Website pages, destinations, countries & fees, media |
+| Enquiries | Enquiries and the CSV export |
+| Operations | Bookings, cohorts, schools, payments, documents, enquiries |
+
+Adding someone sends them an invite email (needs `SUPABASE_SERVICE_ROLE_KEY`); otherwise they use “Forgot password” on `/admin/login`.
+
+**3. Email (Resend).** Create a Resend account, verify `univantage.ae`, then set `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `EMAIL_REPLY_TO` and `STAFF_ALERT_EMAIL` (or set the alert email in Editor → Menu, footer & forms).
+
+**4. WhatsApp (Meta Cloud API).** In Meta Business → WhatsApp, create a *utility* template (e.g. `uv_update`) with body text containing `{{1}}` (name) and `{{2}}` (message). Once approved, set `WHATSAPP_TOKEN` (permanent system-user token), `WHATSAPP_PHONE_ID`, `WHATSAPP_TEMPLATE`, `WHATSAPP_TEMPLATE_LANG`.
+
+Messages are sent for: school approved, place booked, payment received, document needs re-upload, school/staff updates, payment reminders (7 days before, on the day, weekly while overdue), paperwork reminder 45 days before departure, and enquiry auto-reply + staff alert. Each is logged under Staff & access, and never sent twice.
+
+**5. Reminders.** `vercel.json` runs `/api/cron/reminders` daily at 05:00 UTC. Set `CRON_SECRET` in Vercel (Vercel sends it automatically).
+
+**6. Stripe (USD).** Set `STRIPE_SECRET_KEY`. In Stripe → Developers → Webhooks add `https://<your-domain>/api/pay/stripe/webhook` with event `checkout.session.completed`, and copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
+
+**7. Analytics & search.** `NEXT_PUBLIC_GA_ID` (G-…), `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (Search Console “HTML tag” code). Submit `https://<your-domain>/sitemap.xml` in Search Console. Enquiries are tracked as a `generate_lead` / `Lead` conversion.
+
+**8. Ad landing pages.** `/go/<destination-slug>` (e.g. `/go/singapore?utm_source=meta&utm_campaign=summer27`) — a focused page with an inline form, hidden from search. UTM tags are saved with each enquiry and in the CSV.
+
+**9. New pages.** `/find-your-program` (one-minute quiz; tune each destination's *Finder keywords* in the editor), `/gallery` (photos + YouTube films, edit under Gallery & videos), `/partner-schools`, and faculty on each destination page. Instagram/YouTube links go in Menu, footer & forms → Social.

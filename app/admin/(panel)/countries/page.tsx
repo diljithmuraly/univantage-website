@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireAdmin } from '../../actions';
 
 export default async function Countries() {
-  const { db } = await requireAdmin();
+  const { db } = await requireAdmin('content');
   const { data } = await db.from('countries').select('code, data').order('sort');
   return (
     <>

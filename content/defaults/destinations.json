@@ -166,7 +166,14 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "technology",
+    "business",
+    "design",
+    "city"
+   ],
+   "faculty": []
   }
  },
  {
@@ -336,7 +343,14 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "biology",
+    "medicine",
+    "technology",
+    "culture"
+   ],
+   "faculty": []
   }
  },
  {
@@ -506,7 +520,15 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "business",
+    "engineering",
+    "technology",
+    "culture",
+    "city"
+   ],
+   "faculty": []
   }
  },
  {
@@ -676,7 +698,14 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "environment",
+    "science",
+    "nature",
+    "culture"
+   ],
+   "faculty": []
   }
  },
  {
@@ -846,7 +875,15 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "physics",
+    "space",
+    "engineering",
+    "city",
+    "nature"
+   ],
+   "faculty": []
   }
  },
  {
@@ -1016,7 +1053,14 @@
      "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
     }
    ],
-   "fees": {}
+   "fees": {},
+   "tags": [
+    "chemistry",
+    "medicine",
+    "science",
+    "culture"
+   ],
+   "faculty": []
   }
  }
 ]

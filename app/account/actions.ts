@@ -6,6 +6,8 @@ import { revalidatePath } from 'next/cache';
 import { serverClient, serviceClient } from '@/lib/supabase';
 import { requireAccount, FORMS, FORM_KINDS, fillConsent, type FormKind } from '@/lib/account';
 import { getContent } from '@/lib/content';
+import { after } from 'next/server';
+import { onBooked, onUpdate, safely } from '@/lib/notify';
 
 type Result = { ok: boolean; error?: string; message?: string };
 const fail = (e: unknown): Result => ({ ok: false, error: e instanceof Error ? e.message : String((e as { message?: string })?.message || e) });
@@ -51,6 +53,8 @@ export async function bookPlace(_: Result | null, form: FormData): Promise<Resul
     const { data, error } = await db.rpc('book_place', { p_student: String(form.get('student')), p_cohort: String(form.get('cohort')) });
     if (error) throw error;
     id = data as string;
+    const bid = id;
+    after(() => safely(() => onBooked(bid)));
   } catch (e) {
     const msg = fail(e).error || '';
     return { ok: false, error: msg.includes('duplicate') ? 'This child already has a place in that cohort.' : msg };
@@ -115,8 +119,9 @@ export async function postSchoolUpdate(_: Result | null, form: FormData): Promis
     const title = String(form.get('title') || '').trim();
     const body = String(form.get('body') || '').trim();
     if (!title || !body) return { ok: false, error: 'Add a subject and a message.' };
-    const { error } = await db.from('updates').insert({ scope: 'school', school_id: String(form.get('school')), author_id: user.id, author_name: profile.full_name, title, body });
+    const { data: up, error } = await db.from('updates').insert({ scope: 'school', school_id: String(form.get('school')), author_id: user.id, author_name: profile.full_name, title, body }).select('id').single();
     if (error) throw error;
+    after(() => safely(() => onUpdate(up.id)));
     revalidatePath('/account');
     return { ok: true, message: 'Sent. Families see it in their account.' };
   } catch (e) { return fail(e); }

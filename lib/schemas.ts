@@ -66,6 +66,27 @@ export const SITE_SCHEMAS: Record<string, { title: string; description: string; 
       g('faqs', 'Questions', [...heading(), qa])
     ]
   },
+  gallery: {
+    title: 'Gallery & videos',
+    description: 'The past programs page: photos and YouTube films. The homepage shows a preview once you add some.',
+    fields: [
+      t('seoTitle', 'Browser tab & Google title'),
+      t('eyebrow', 'Small heading'), r('title', 'Big heading'), ta('text', 'Intro'),
+      list('videos', 'YouTube films', [t('youtube', 'YouTube link', 'Paste the full link, e.g. https://www.youtube.com/watch?v=…'), t('title', 'Title')], 'title'),
+      list('photos', 'Photos', [img('image', 'Photo'), t('caption', 'Caption'), t('destination', 'Destination'), t('year', 'Year')], 'caption'),
+      t('instagramNote', 'Line next to the Instagram link')
+    ]
+  },
+  partners: {
+    title: 'Partner schools',
+    description: 'The partner schools page and the logos on Our story.',
+    fields: [
+      t('seoTitle', 'Browser tab & Google title'),
+      t('eyebrow', 'Small heading'), r('title', 'Big heading'), ta('text', 'Intro'),
+      list('schools', 'Schools', [t('name', 'School name'), t('city', 'City'), t('country', 'Country'), img('logo', 'Logo', 'Any colour; shown in monochrome.')], 'name'),
+      t('cta', 'Button label')
+    ]
+  },
   accounts: {
     title: 'Family & school accounts',
     description: 'Wording inside the accounts: booking terms, the consent letter, health forms, packing list.',
@@ -87,6 +108,8 @@ export const SITE_SCHEMAS: Record<string, { title: string; description: string; 
       list('nav', 'Menu links', [t('label', 'Label'), t('href', 'Link', 'e.g. /our-story or /#destinations')], 'label'),
       t('planButton', 'Header button label'),
       t('address', 'Address (footer)'),
+      t('alertEmail', 'Email for new enquiry alerts', 'Comma-separate several addresses. Needs email sending to be set up.'),
+      g('social', 'Social media links', [t('instagram', 'Instagram link'), t('youtube', 'YouTube link'), t('facebook', 'Facebook link'), t('linkedin', 'LinkedIn link')]),
       g('closing', 'Closing', [t('eyebrow', 'Small heading'), r('title', 'Big closing line'), r('tagline', 'Tagline')]),
       { k: 'footer', label: 'Footer lines', type: 'strings' },
       g('talk', 'Talk to us section', [...heading(), ta('text', 'Text'), t('whatsappTitle', 'WhatsApp card title'), ta('whatsappText', 'WhatsApp card text'), t('callTitle', 'Call card title'), ta('callText', 'Call card text'), t('sessionTitle', 'Session card title'), ta('sessionText', 'Session card text')]),
@@ -105,6 +128,7 @@ export const DESTINATION_SCHEMA: Field[] = [
   t('university', 'Host university'),
   t('city', 'City'),
   t('seoTitle', 'Browser tab & Google title'),
+  { k: 'tags', label: 'Program finder keywords', type: 'strings', help: 'Used by the “Find your program” quiz. Use any of: technology, business, design, biology, medicine, chemistry, physics, space, environment, engineering, science, culture, city, nature.' },
   { k: 'fees', label: 'Fee for this destination, per country', type: 'fees', help: 'Leave empty to use the country’s standard fee.' },
   g('hero', 'Opening', [...heading(), r('text', 'Text'), img('image', 'Photo'), vid('video', 'Film (optional)', 'If set, plays instead of the photo.'), t('alt', 'Describe the photo (for screen readers)'), t('position', 'Photo focus', 'e.g. center 40%')]),
   g('overview', 'Overview', [t('eyebrow', 'Small heading'), r('text', 'Large statement')]),
@@ -113,7 +137,8 @@ export const DESTINATION_SCHEMA: Field[] = [
   g('capstone', 'Capstone', [img('image', 'Photo'), r('title', 'Heading'), ta('text', 'Text')]),
   list('care', 'Care points', [t('title', 'Title'), ta('text', 'Text')], 'title'),
   { k: 'included', label: 'Included', type: 'strings' },
-  list('faqs', 'Questions', [t('q', 'Question'), ta('a', 'Answer')], 'q')
+  list('faqs', 'Questions', [t('q', 'Question'), ta('a', 'Answer')], 'q'),
+  list('faculty', 'Faculty (shown once added)', [t('name', 'Name'), t('title', 'Title and department'), img('photo', 'Photo'), ta('bio', 'Short bio')], 'name')
 ];
 
 export const COUNTRY_SCHEMA: Field[] = [

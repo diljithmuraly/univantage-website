@@ -1,25 +1,34 @@
 'use server';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { CONTENT_TAG } from '@/lib/content';
 import { PREVIEW_COOKIE, isCode, previewSecret, signPreview } from '@/lib/country';
-import { serverClient } from '@/lib/supabase';
+import { serverClient, serviceClient } from '@/lib/supabase';
 import { SITE_SCHEMAS } from '@/lib/schemas';
+import { canUse, type Area, type StaffRole } from '@/lib/roles';
 
 type Json = Record<string, unknown>;
 
-export async function requireAdmin() {
+export async function requireAdmin(area?: Area) {
   const db = await serverClient();
   const { data } = await db.auth.getUser();
   if (!data.user) redirect('/admin/login');
   const { data: ok } = await db.rpc('is_admin');
-  return { db, user: data.user, isAdmin: !!ok };
+  let role: StaffRole | null = null;
+  if (ok) {
+    // Before phase3.sql is run there are no roles yet: every admin is an owner.
+    const r = await db.rpc('staff_role');
+    role = (r.error ? 'owner' : r.data || 'owner') as StaffRole;
+  }
+  if (area && ok && !canUse(role, area)) redirect('/admin?denied=' + area);
+  return { db, user: data.user, isAdmin: !!ok, role };
 }
 
-async function guard() {
+async function guard(area: Area | null = 'content') {
   const ctx = await requireAdmin();
   if (!ctx.isAdmin) throw new Error('Your account is not an editor yet. Ask an administrator to add your email.');
+  if (area && !canUse(ctx.role, area)) throw new Error('Your staff role does not include this. Ask an owner to change it.');
   return ctx;
 }
 
@@ -85,7 +94,7 @@ export async function saveCountry(code: string, data: Json) {
 }
 
 export async function updateEnquiry(form: FormData) {
-  const { db } = await guard();
+  const { db } = await guard('enquiries');
   const id = String(form.get('id'));
   const status = String(form.get('status'));
   const notes = String(form.get('notes') ?? '');
@@ -95,7 +104,7 @@ export async function updateEnquiry(form: FormData) {
 
 /** Lets staff see the site as visitors from another country would. */
 export async function setPreview(form: FormData) {
-  await guard();
+  await guard(null);
   const code = String(form.get('code') || '');
   const store = await cookies();
   const secret = previewSecret();
@@ -113,4 +122,47 @@ export async function signOut() {
   await db.auth.signOut();
   (await cookies()).delete(PREVIEW_COOKIE);
   redirect('/admin/login');
+}
+
+/* Staff (owners only) ------------------------------------------------------- */
+const ROLES = ['owner', 'editor', 'enquiries', 'operations'];
+
+export async function addStaff(form: FormData) {
+  const { db } = await guard('staff');
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  const role = String(form.get('role') || 'editor');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !ROLES.includes(role)) redirect('/admin/staff?error=' + encodeURIComponent('Enter a valid email and role.'));
+  const { error } = await db.from('admins').upsert({ email, role });
+  if (error) redirect('/admin/staff?error=' + encodeURIComponent(error.message));
+  // Send a sign-in invite. Someone who already has a login just signs in as usual.
+  let invited = false;
+  try {
+    const site = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
+    const r = await serviceClient().auth.admin.inviteUserByEmail(email, site ? { redirectTo: `${site}/admin/auth/callback` } : undefined);
+    invited = !r.error;
+  } catch { /* no service key: they use "Forgot password" on the editor sign-in page */ }
+  revalidatePath('/admin/staff');
+  redirect('/admin/staff?added=' + (invited ? 'invited' : 'existing'));
+}
+
+export async function setStaffRole(form: FormData) {
+  const { db, user } = await guard('staff');
+  const email = String(form.get('email') || '');
+  const role = String(form.get('role') || '');
+  if (!ROLES.includes(role)) return;
+  if (email.toLowerCase() === user.email?.toLowerCase() && role !== 'owner') redirect('/admin/staff?error=' + encodeURIComponent('You cannot remove your own owner role.'));
+  const { error } = await db.from('admins').update({ role }).eq('email', email);
+  if (error) redirect('/admin/staff?error=' + encodeURIComponent(error.message));
+  revalidatePath('/admin/staff');
+  redirect('/admin/staff?saved=1');
+}
+
+export async function removeStaff(form: FormData) {
+  const { db, user } = await guard('staff');
+  const email = String(form.get('email') || '');
+  if (email.toLowerCase() === user.email?.toLowerCase()) redirect('/admin/staff?error=' + encodeURIComponent('You cannot remove yourself.'));
+  const { error } = await db.from('admins').delete().eq('email', email);
+  if (error) redirect('/admin/staff?error=' + encodeURIComponent(error.message));
+  revalidatePath('/admin/staff');
+  redirect('/admin/staff?removed=1');
 }

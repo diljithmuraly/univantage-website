@@ -83,11 +83,11 @@ export default async function OurStory() {
           <div><p className="eyebrow">{a.schools.eyebrow}</p><h2 className="serif h3">{rich(a.schools.title)}</h2></div>
         </div>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 14 }}>
-          {(a.schools.logos.length ? a.schools.logos : Array.from({ length: 12 }, () => '')).map((src: string, i: number) => (
+          {(a.schools.logos.length ? a.schools.logos : (site.partners.schools as { logo: string }[]).map((x) => x.logo).filter(Boolean).length ? (site.partners.schools as { logo: string }[]).map((x) => x.logo).filter(Boolean) : Array.from({ length: 12 }, () => '')).map((src: string, i: number) => (
             <span className="logo-tile" key={i}>{src ? <img src={src} alt="Partner school logo" /> : '[School logo]'}</span>
           ))}
         </div>
-        <p className="small muted" style={{ marginTop: 24 }}>{a.schools.note}</p>
+        <p className="small muted" style={{ marginTop: 24 }}>{a.schools.note} <Link href="/partner-schools" className="textlink">See all partner schools</Link></p>
       </section>
     </Shell>
   );

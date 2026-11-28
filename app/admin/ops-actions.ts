@@ -1,11 +1,15 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
 import { requireAdmin } from './actions';
+import { canUse } from '@/lib/roles';
+import { onPaid, onDocumentRejected, onUpdate, onSchoolApproved, safely } from '@/lib/notify';
 
 async function staff() {
   const ctx = await requireAdmin();
   if (!ctx.isAdmin) throw new Error('Not an editor');
+  if (!canUse(ctx.role, 'operations')) throw new Error('Your staff role does not include bookings and schools.');
   return ctx;
 }
 const s = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -55,7 +59,9 @@ export async function savePayment(form: FormData) {
   const patch: Record<string, unknown> = { status, method: s(form, 'method') || null, gateway_ref: s(form, 'gateway_ref') || null, link_url: s(form, 'link_url') || null, recorded_by: user.email };
   if (status === 'paid') patch.paid_at = s(form, 'paid_at') ? new Date(s(form, 'paid_at')).toISOString() : new Date().toISOString();
   if (status === 'due') patch.paid_at = null;
+  const { data: before } = await db.from('payments').select('status').eq('id', id).single();
   const { data: p } = must(await db.from('payments').update(patch).eq('id', id).select('booking_id').single());
+  if (status === 'paid' && before?.status !== 'paid') after(() => safely(() => onPaid(id)));
   if (p && status === 'paid') await db.from('bookings').update({ status: 'confirmed' }).eq('id', p.booking_id).eq('status', 'reserved');
   revalidatePath(`/admin/bookings/${s(form, 'booking')}`);
 }
@@ -71,6 +77,8 @@ export async function addPayment(form: FormData) {
 export async function reviewDocument(form: FormData) {
   const { db } = await staff();
   must(await db.from('documents').update({ status: s(form, 'status'), review_note: s(form, 'review_note') || null }).eq('id', s(form, 'id')));
+  const docId = s(form, 'id');
+  if (s(form, 'status') === 'rejected') after(() => safely(() => onDocumentRejected(docId)));
   revalidatePath(`/admin/bookings/${s(form, 'booking')}`);
 }
 
@@ -80,12 +88,15 @@ export async function postUpdate(form: FormData) {
   const target = s(form, 'target');
   const title = s(form, 'title'); const body = s(form, 'body');
   if (!title || !body) return;
-  must(await db.from('updates').insert({ scope, cohort_id: scope === 'cohort' ? target : null, booking_id: scope === 'booking' ? target : null, school_id: scope === 'school' ? target : null, author_id: user.id, author_name: s(form, 'author') || 'Univantage team', title, body }));
+  const { data: up } = must(await db.from('updates').insert({ scope, cohort_id: scope === 'cohort' ? target : null, booking_id: scope === 'booking' ? target : null, school_id: scope === 'school' ? target : null, author_id: user.id, author_name: s(form, 'author') || 'Univantage team', title, body }).select('id').single());
+  if (up) after(() => safely(() => onUpdate(up.id)));
   revalidatePath(s(form, 'back') || '/admin');
 }
 
 export async function setSchoolStatus(form: FormData) {
   const { db } = await staff();
   must(await db.from('schools').update({ status: s(form, 'status') }).eq('id', s(form, 'id')));
+  const schoolId = s(form, 'id');
+  if (s(form, 'status') === 'approved') after(() => safely(() => onSchoolApproved(schoolId)));
   revalidatePath('/admin/schools');
 }
