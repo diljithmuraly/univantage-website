@@ -41,7 +41,12 @@ export async function POST(req: NextRequest) {
     console.warn('Supabase not configured; enquiry not stored', row);
     return NextResponse.json({ ok: true, stored: false });
   }
-  const { error } = await publicClient().from('enquiries').insert(row);
+  let { error } = await publicClient().from('enquiries').insert(row);
+  // Before phase3.sql adds the campaign column, save the enquiry without it.
+  if (error && 'campaign' in row && /campaign/.test(error.message)) {
+    const { campaign: _c, ...rest } = row as Record<string, unknown>;
+    ({ error } = await publicClient().from('enquiries').insert(rest));
+  }
   if (!error) after(async () => { const { site } = await getContent(); await safely(() => onEnquiry(row, site.global.alertEmail)); });
   if (error) {
     console.error('Enquiry insert failed', error);
