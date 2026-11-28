@@ -66,6 +66,20 @@ export const SITE_SCHEMAS: Record<string, { title: string; description: string; 
       g('faqs', 'Questions', [...heading(), qa])
     ]
   },
+  accounts: {
+    title: 'Family & school accounts',
+    description: 'Wording inside the accounts: booking terms, the consent letter, health forms, packing list.',
+    fields: [
+      ta('welcome', 'Family account welcome line'),
+      ta('terms', 'Booking terms (ticked before booking)'),
+      { k: 'consent', label: 'Parent consent letter', type: 'textarea', help: 'Use {student}, {destination} and {cohort}; they are filled in automatically. Changes apply to letters signed from now on.' },
+      ta('allergyIntro', 'Allergy form intro'),
+      ta('medicalIntro', 'Medical form intro'),
+      { k: 'packing', label: 'Packing list', type: 'strings' },
+      ta('schoolWelcome', 'School account welcome line'),
+      { k: 'teacherRule', label: 'Students per free teacher place (schools only, never shown publicly)', type: 'number' }
+    ]
+  },
   global: {
     title: 'Menu, footer & forms',
     description: 'Shared across every page: menu, closing, footer, the talk-to-us section, info sessions and call times.',
@@ -115,5 +129,6 @@ export const COUNTRY_SCHEMA: Field[] = [
   g('document', 'Country-specific document', [t('name', 'Document'), ta('detail', 'Detail'), t('when', 'When')]),
   t('timezone', 'Time zone label', 'e.g. IST, GST'),
   t('whatsapp', 'WhatsApp number', 'Full international number, e.g. +971 50 123 4567'),
-  t('email', 'Email')
+  t('email', 'Email'),
+  { k: 'bankDetails', label: 'Bank transfer details (shown to families paying by transfer)', type: 'textarea' }
 ];

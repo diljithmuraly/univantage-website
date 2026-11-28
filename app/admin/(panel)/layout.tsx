@@ -13,6 +13,10 @@ export default async function Panel({ children }: { children: React.ReactNode })
         <span className="tag">WEBSITE EDITOR</span>
         <Link href="/admin">Dashboard</Link>
         <Link href="/admin/enquiries">Enquiries</Link>
+        <span className="sep">FAMILIES &amp; SCHOOLS</span>
+        <Link href="/admin/bookings">Bookings</Link>
+        <Link href="/admin/cohorts">Cohorts &amp; booking</Link>
+        <Link href="/admin/schools">Schools</Link>
         <span className="sep">PAGES</span>
         {Object.entries(SITE_SCHEMAS).map(([k, s]) => <Link key={k} href={`/admin/pages/${k}`}>{s.title}</Link>)}
         <span className="sep">PROGRAMS</span>

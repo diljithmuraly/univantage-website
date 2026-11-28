@@ -16,9 +16,10 @@ export async function middleware(req: NextRequest) {
   if (preview) headers.set(PREVIEW_HEADER, preview); else headers.delete(PREVIEW_HEADER);
   let res = NextResponse.next({ request: { headers } });
 
-  // 2. Keep the editor's Supabase session fresh and keep /admin private.
+  // 2. Keep Supabase sessions fresh; /admin and /account need a signed-in user.
   const path = req.nextUrl.pathname;
-  if (path.startsWith('/admin') && process.env.NEXT_PUBLIC_SUPABASE_URL) {
+  const area = path.startsWith('/admin') ? 'admin' : path.startsWith('/account') ? 'account' : null;
+  if (area && process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!, {
       cookies: {
         getAll: () => req.cookies.getAll(),
@@ -30,9 +31,11 @@ export async function middleware(req: NextRequest) {
       }
     });
     const { data } = await supabase.auth.getUser();
-    if (!data.user && !path.startsWith('/admin/login') && !path.startsWith('/admin/auth')) {
+    const open = ['/login', '/register', '/auth', '/password'].some((p) => path.startsWith(`/${area}${p}`));
+    if (!data.user && !open) {
       const url = req.nextUrl.clone();
-      url.pathname = '/admin/login';
+      url.pathname = `/${area}/login`;
+      url.search = '';
       return NextResponse.redirect(url);
     }
   }

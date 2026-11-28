@@ -8,10 +8,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const { db } = await requireAdmin();
   const since = new Date(Date.now() - 7 * 864e5).toISOString();
-  const [{ count: newCount }, { count: weekCount }, { data: recent }] = await Promise.all([
+  const [{ count: newCount }, { count: weekCount }, { data: recent }, { count: docsToCheck }, { count: schoolsPending }, { count: bookingsCount }] = await Promise.all([
     db.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'),
     db.from('enquiries').select('id', { count: 'exact', head: true }).gte('created_at', since),
-    db.from('enquiries').select('id, created_at, kind, name, country, interest').order('created_at', { ascending: false }).limit(6)
+    db.from('enquiries').select('id, created_at, kind, name, country, interest').order('created_at', { ascending: false }).limit(6),
+    db.from('documents').select('id', { count: 'exact', head: true }).eq('status', 'uploaded'),
+    db.from('schools').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    db.from('bookings').select('id', { count: 'exact', head: true }).neq('status', 'cancelled')
   ]);
   const preview = await readPreview((await cookies()).get(PREVIEW_COOKIE)?.value, previewSecret());
 
@@ -23,6 +26,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="a-cards" style={{ marginBottom: 30 }}>
         <Link href="/admin/enquiries?status=new" className="a-card"><span>New enquiries</span><span className="a-num">{newCount ?? 0}</span></Link>
         <Link href="/admin/enquiries" className="a-card"><span>Enquiries this week</span><span className="a-num">{weekCount ?? 0}</span></Link>
+        <Link href="/admin/bookings" className="a-card"><span>Bookings</span><span className="a-num">{bookingsCount ?? 0}</span></Link>
+        <Link href="/admin/bookings" className="a-card"><span>Documents to check</span><span className="a-num">{docsToCheck ?? 0}</span></Link>
+        <Link href="/admin/schools" className="a-card"><span>Schools to approve</span><span className="a-num">{schoolsPending ?? 0}</span></Link>
       </div>
 
       <h2 style={{ fontSize: 18, margin: '0 0 12px' }}>Edit the website</h2>

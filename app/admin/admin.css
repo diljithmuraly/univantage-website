@@ -45,7 +45,7 @@
 .ed-fields { display: grid; gap: 14px; }
 .ed-field { display: grid; gap: 6px; }
 .ed-field > span:first-child { font-size: 13px; font-weight: 600; color: var(--ink); }
-.ed-field input, .ed-field textarea, .ed-row input { width: 100%; border: 1px solid rgba(23,42,58,.2); border-radius: 8px; padding: 10px 12px; font: 15px/1.5 var(--sans); background: #fff; color: var(--ink); }
+.ed-field input, .ed-field textarea, .ed-field select, .ed-row input, .ed-row select { width: 100%; border: 1px solid rgba(23,42,58,.2); border-radius: 8px; padding: 10px 12px; font: 15px/1.5 var(--sans); background: #fff; color: var(--ink); }
 .ed-field textarea { resize: vertical; }
 .ed-help { font-size: 12px; color: var(--muted); }
 .ed-err { font-size: 13px; color: #9b2c2c; }

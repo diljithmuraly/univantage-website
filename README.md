@@ -60,7 +60,9 @@ The site also runs without Supabase (it falls back to the built-in content in `c
 
 ```
 app/(site)/            public pages
-app/admin/             editor (sign-in, pages, destinations, countries, enquiries, media)
+app/admin/             editor (pages, destinations, countries, enquiries, media, cohorts, bookings, schools)
+app/account/           family, student and school accounts
+app/api/pay/           Razorpay and CCAvenue payment endpoints
 app/api/enquiry/       saves form submissions
 components/            page sections, dialogs, editor
 content/defaults/      starting content (also used to build seed.sql)
@@ -68,10 +70,49 @@ lib/country.ts         market detection and staff preview
 lib/content.ts         loads content from Supabase (cached; refreshed on save)
 lib/schemas.ts         defines every editable field
 middleware.ts          sets the visitor's market, protects /admin
-supabase/              schema.sql and seed.sql
+supabase/              schema.sql, seed.sql and phase2.sql
 public/media/          starting photos, films and logos
 ```
 
-## Next phase
+## Phase 2: family, student and school accounts
 
-Parent, student and school accounts (documents, online signing, instalments, cohort tracking) and payments (Razorpay for INR, CCAvenue for AED, payment links for USD) build on this same Supabase project.
+**What it adds**
+- `/account`: sign up and sign in for parents, students and schools (link in the site header).
+- **Parents:**
+  - add children (with an optional school code);
+  - book an open cohort for their country;
+  - pay each instalment;
+  - upload passport, photo and the country document to private storage;
+  - sign the consent letter, allergy declaration and medical form online, with a signed PDF recording the time, IP and a SHA-256 fingerprint;
+  - read updates and use the packing list.
+- **Students** with the email their parent added see their own trip, read-only.
+- **Schools** register online and are approved by staff. They then get:
+  - a school code and invite link;
+  - a progress tracker (payment, documents and forms counts only, never files or medical answers);
+  - the private free-teacher counter (1 per N students, set in the editor);
+  - a message box that reaches every linked family.
+- **Editor:**
+  - Cohorts & booking (dates, places, fee, payment schedule);
+  - Bookings (verify documents, read signed forms, record payments, set payment links, visa status, notes, message the family);
+  - Schools (approve, decline or suspend);
+  - message a whole cohort;
+  - edit the wording of the booking terms, consent letter, health forms and packing list.
+
+**Setup**
+1. Supabase SQL Editor: run `supabase/phase2.sql`. Also re-run `supabase/seed.sql`; it only adds what is missing (the new account wording).
+2. Supabase → Authentication → Sign In / Providers: turn **Allow new users to sign up** back on, so families and schools can register. Editor access still depends only on the `admins` table. Keep **Confirm email** on.
+3. Supabase → Authentication → URL Configuration → Redirect URLs: add `https://YOUR-ADDRESS/account/auth/callback`.
+4. Vercel environment variables: `SUPABASE_SERVICE_ROLE_KEY`. The Supabase integration usually adds it already; it is needed for signed forms and payment confirmations, and is never sent to browsers.
+5. In the editor: **Countries → bank transfer details** for each country, then **Cohorts & booking → New cohort** with status *Open* to let families book.
+
+**Payments.** Each currency uses its own gateway once keys are added. Until then families see bank-transfer details (and a payment link, if staff add one to that payment), and staff mark payments received in the editor.
+
+| Currency | Gateway | Environment variables | Set up at the gateway |
+|---|---|---|---|
+| INR | Razorpay | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Webhook URL `https://YOUR-ADDRESS/api/pay/razorpay/webhook`, events `payment.captured` and `order.paid` |
+| AED | CCAvenue UAE | `CCAVENUE_MERCHANT_ID`, `CCAVENUE_ACCESS_CODE`, `CCAVENUE_WORKING_KEY` (optional `CCAVENUE_URL`) | Register `https://YOUR-ADDRESS` as the website; redirect/cancel URL `https://YOUR-ADDRESS/api/pay/ccavenue/response` |
+| USD | Payment link or bank transfer | none | Staff paste a link per payment in Bookings, or record transfers |
+
+A booking becomes **confirmed** automatically when its first payment is received. Payment confirmations are checked with the gateway's signature, and the amount must match.
+
+**Not included yet:** automatic emails or WhatsApp messages when updates are posted (updates appear in accounts), and Nepal/Sri Lanka/Bhutan card payments (USD gateway to be chosen).

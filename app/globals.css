@@ -213,3 +213,6 @@ em { font-style: normal; color: var(--bronze); }
 }
 
 .preview-bar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 70; background: var(--gold); color: var(--ink); font-size: 13px; padding: 7px 18px; border-radius: 0 0 12px 12px; box-shadow: 0 6px 20px rgba(23,42,58,.2); white-space: nowrap; }
+.nav-signin { font-size: 14px; }
+.nav-signin:hover { opacity: .6; }
+@media (max-width: 520px) { .nav-signin { display: none; } }

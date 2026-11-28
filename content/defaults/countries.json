@@ -1,80 +1,206 @@
 [
-  {
-    "code": "IN", "sort": 1,
-    "data": {
-      "name": "India", "currency": "INR", "fee": "₹[FEE]", "feeNote": "Return flights from India included",
-      "cities": ["Mumbai", "Delhi", "Bengaluru"], "window": "Mid-May – mid-June 2027",
-      "cohorts": [
-        { "name": "India · Cohort I", "dates": "Mid-May 2027 · [exact dates]", "seats": "[n] places remaining" },
-        { "name": "India · Cohort II", "dates": "Early June 2027 · [exact dates]", "seats": "[n] places remaining" }
-      ],
-      "payment": "Pay in INR by UPI, card, net banking or EMI, bank transfer or payment link. Deposit now, balance in instalments.",
-      "paymentShort": "UPI, card, net banking or EMI, bank transfer or a payment link",
-      "document": { "name": "Parent PAN card", "detail": "For overseas program payments [confirm]", "when": "At payment" },
-      "timezone": "IST", "whatsapp": "+91 [NUMBER]", "email": "[EMAIL]"
+ {
+  "code": "IN",
+  "sort": 1,
+  "data": {
+   "name": "India",
+   "currency": "INR",
+   "fee": "₹[FEE]",
+   "feeNote": "Return flights from India included",
+   "cities": [
+    "Mumbai",
+    "Delhi",
+    "Bengaluru"
+   ],
+   "window": "Mid-May – mid-June 2027",
+   "cohorts": [
+    {
+     "name": "India · Cohort I",
+     "dates": "Mid-May 2027 · [exact dates]",
+     "seats": "[n] places remaining"
+    },
+    {
+     "name": "India · Cohort II",
+     "dates": "Early June 2027 · [exact dates]",
+     "seats": "[n] places remaining"
     }
-  },
-  {
-    "code": "AE", "sort": 2,
-    "data": {
-      "name": "UAE", "currency": "AED", "fee": "AED [FEE]", "feeNote": "Return flights from the UAE included",
-      "cities": ["Dubai", "Abu Dhabi", "Sharjah"], "window": "Mid-July – mid-August 2027",
-      "cohorts": [
-        { "name": "UAE · Cohort I", "dates": "Mid-July 2027 · [exact dates]", "seats": "[n] places remaining" },
-        { "name": "UAE · Cohort II", "dates": "Early August 2027 · [exact dates]", "seats": "[n] places remaining" }
-      ],
-      "payment": "Pay in AED by card or Apple Pay, bank transfer or payment link. Deposit now, balance in instalments.",
-      "paymentShort": "Card or Apple Pay, bank transfer or a secure payment link",
-      "document": { "name": "Emirates ID & residence visa", "detail": "Student and parent, copies", "when": "At booking" },
-      "timezone": "GST", "whatsapp": "+971 [NUMBER]", "email": "[EMAIL]"
-    }
-  },
-  {
-    "code": "NP", "sort": 3,
-    "data": {
-      "name": "Nepal", "currency": "USD", "fee": "USD [FEE]", "feeNote": "About NPR [amount] · guide only",
-      "cities": ["Kathmandu"], "window": "[Dates matched to Nepal school holidays]",
-      "cohorts": [{ "name": "Nepal · Cohort I", "dates": "[Dates matched to Nepal school holidays]", "seats": "[n] places remaining" }],
-      "payment": "Pay in USD by bank transfer or secure payment link, with Nepali rupees shown as a guide. Deposit now, balance in instalments.",
-      "paymentShort": "USD by bank transfer or a secure payment link · NPR shown as a guide",
-      "document": { "name": "School no-objection letter", "detail": "On school letterhead [confirm]", "when": "[DATE]" },
-      "timezone": "Nepal time", "whatsapp": "+977 [NUMBER]", "email": "[EMAIL]"
-    }
-  },
-  {
-    "code": "LK", "sort": 4,
-    "data": {
-      "name": "Sri Lanka", "currency": "USD", "fee": "USD [FEE]", "feeNote": "About LKR [amount] · guide only",
-      "cities": ["Colombo"], "window": "[Dates matched to Sri Lanka school holidays]",
-      "cohorts": [{ "name": "Sri Lanka · Cohort I", "dates": "[Dates matched to Sri Lanka school holidays]", "seats": "[n] places remaining" }],
-      "payment": "Pay in USD by bank transfer or secure payment link, with Sri Lankan rupees shown as a guide. Deposit now, balance in instalments.",
-      "paymentShort": "USD by bank transfer or a secure payment link · LKR shown as a guide",
-      "document": { "name": "School no-objection letter", "detail": "On school letterhead [confirm]", "when": "[DATE]" },
-      "timezone": "Sri Lanka time", "whatsapp": "+94 [NUMBER]", "email": "[EMAIL]"
-    }
-  },
-  {
-    "code": "BT", "sort": 5,
-    "data": {
-      "name": "Bhutan", "currency": "USD", "fee": "USD [FEE]", "feeNote": "About BTN [amount] · guide only",
-      "cities": ["Paro"], "window": "[Dates matched to Bhutan school holidays]",
-      "cohorts": [{ "name": "Bhutan · Cohort I", "dates": "[Dates matched to Bhutan school holidays]", "seats": "[n] places remaining" }],
-      "payment": "Pay in USD by bank transfer or secure payment link, with ngultrum shown as a guide. Deposit now, balance in instalments.",
-      "paymentShort": "USD by bank transfer or a secure payment link · BTN shown as a guide",
-      "document": { "name": "School no-objection letter", "detail": "On school letterhead [confirm]", "when": "[DATE]" },
-      "timezone": "Bhutan time", "whatsapp": "+975 [NUMBER]", "email": "[EMAIL]"
-    }
-  },
-  {
-    "code": "INTL", "sort": 6,
-    "data": {
-      "name": "International", "currency": "USD", "fee": "USD [FEE]", "feeNote": "Flights quoted separately for your city",
-      "cities": [], "window": "Dates on request",
-      "cohorts": [{ "name": "International cohort", "dates": "Joins a confirmed cohort · dates on request", "seats": "Places on request" }],
-      "payment": "Pay in USD by bank transfer or secure payment link. Deposit now, balance in instalments.",
-      "paymentShort": "USD by bank transfer or a secure payment link",
-      "document": { "name": "Residence permit or visa", "detail": "For students living outside their country of nationality", "when": "At booking" },
-      "timezone": "your local time", "whatsapp": "+971 [NUMBER]", "email": "[EMAIL]"
-    }
+   ],
+   "payment": "Pay in INR by UPI, card, net banking or EMI, bank transfer or payment link. Deposit now, balance in instalments.",
+   "paymentShort": "UPI, card, net banking or EMI, bank transfer or a payment link",
+   "document": {
+    "name": "Parent PAN card",
+    "detail": "For overseas program payments [confirm]",
+    "when": "At payment"
+   },
+   "timezone": "IST",
+   "whatsapp": "+91 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nAccount number: [NUMBER]\nIFSC: [IFSC]\nReference: your booking reference"
   }
+ },
+ {
+  "code": "AE",
+  "sort": 2,
+  "data": {
+   "name": "UAE",
+   "currency": "AED",
+   "fee": "AED [FEE]",
+   "feeNote": "Return flights from the UAE included",
+   "cities": [
+    "Dubai",
+    "Abu Dhabi",
+    "Sharjah"
+   ],
+   "window": "Mid-July – mid-August 2027",
+   "cohorts": [
+    {
+     "name": "UAE · Cohort I",
+     "dates": "Mid-July 2027 · [exact dates]",
+     "seats": "[n] places remaining"
+    },
+    {
+     "name": "UAE · Cohort II",
+     "dates": "Early August 2027 · [exact dates]",
+     "seats": "[n] places remaining"
+    }
+   ],
+   "payment": "Pay in AED by card or Apple Pay, bank transfer or payment link. Deposit now, balance in instalments.",
+   "paymentShort": "Card or Apple Pay, bank transfer or a secure payment link",
+   "document": {
+    "name": "Emirates ID & residence visa",
+    "detail": "Student and parent, copies",
+    "when": "At booking"
+   },
+   "timezone": "GST",
+   "whatsapp": "+971 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nIBAN: [IBAN]\nSWIFT: [SWIFT]\nReference: your booking reference"
+  }
+ },
+ {
+  "code": "NP",
+  "sort": 3,
+  "data": {
+   "name": "Nepal",
+   "currency": "USD",
+   "fee": "USD [FEE]",
+   "feeNote": "About NPR [amount] · guide only",
+   "cities": [
+    "Kathmandu"
+   ],
+   "window": "[Dates matched to Nepal school holidays]",
+   "cohorts": [
+    {
+     "name": "Nepal · Cohort I",
+     "dates": "[Dates matched to Nepal school holidays]",
+     "seats": "[n] places remaining"
+    }
+   ],
+   "payment": "Pay in USD by bank transfer or secure payment link, with Nepali rupees shown as a guide. Deposit now, balance in instalments.",
+   "paymentShort": "USD by bank transfer or a secure payment link · NPR shown as a guide",
+   "document": {
+    "name": "School no-objection letter",
+    "detail": "On school letterhead [confirm]",
+    "when": "[DATE]"
+   },
+   "timezone": "Nepal time",
+   "whatsapp": "+977 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nIBAN: [IBAN]\nSWIFT: [SWIFT]\nCurrency: USD\nReference: your booking reference"
+  }
+ },
+ {
+  "code": "LK",
+  "sort": 4,
+  "data": {
+   "name": "Sri Lanka",
+   "currency": "USD",
+   "fee": "USD [FEE]",
+   "feeNote": "About LKR [amount] · guide only",
+   "cities": [
+    "Colombo"
+   ],
+   "window": "[Dates matched to Sri Lanka school holidays]",
+   "cohorts": [
+    {
+     "name": "Sri Lanka · Cohort I",
+     "dates": "[Dates matched to Sri Lanka school holidays]",
+     "seats": "[n] places remaining"
+    }
+   ],
+   "payment": "Pay in USD by bank transfer or secure payment link, with Sri Lankan rupees shown as a guide. Deposit now, balance in instalments.",
+   "paymentShort": "USD by bank transfer or a secure payment link · LKR shown as a guide",
+   "document": {
+    "name": "School no-objection letter",
+    "detail": "On school letterhead [confirm]",
+    "when": "[DATE]"
+   },
+   "timezone": "Sri Lanka time",
+   "whatsapp": "+94 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nIBAN: [IBAN]\nSWIFT: [SWIFT]\nCurrency: USD\nReference: your booking reference"
+  }
+ },
+ {
+  "code": "BT",
+  "sort": 5,
+  "data": {
+   "name": "Bhutan",
+   "currency": "USD",
+   "fee": "USD [FEE]",
+   "feeNote": "About BTN [amount] · guide only",
+   "cities": [
+    "Paro"
+   ],
+   "window": "[Dates matched to Bhutan school holidays]",
+   "cohorts": [
+    {
+     "name": "Bhutan · Cohort I",
+     "dates": "[Dates matched to Bhutan school holidays]",
+     "seats": "[n] places remaining"
+    }
+   ],
+   "payment": "Pay in USD by bank transfer or secure payment link, with ngultrum shown as a guide. Deposit now, balance in instalments.",
+   "paymentShort": "USD by bank transfer or a secure payment link · BTN shown as a guide",
+   "document": {
+    "name": "School no-objection letter",
+    "detail": "On school letterhead [confirm]",
+    "when": "[DATE]"
+   },
+   "timezone": "Bhutan time",
+   "whatsapp": "+975 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nIBAN: [IBAN]\nSWIFT: [SWIFT]\nCurrency: USD\nReference: your booking reference"
+  }
+ },
+ {
+  "code": "INTL",
+  "sort": 6,
+  "data": {
+   "name": "International",
+   "currency": "USD",
+   "fee": "USD [FEE]",
+   "feeNote": "Flights quoted separately for your city",
+   "cities": [],
+   "window": "Dates on request",
+   "cohorts": [
+    {
+     "name": "International cohort",
+     "dates": "Joins a confirmed cohort · dates on request",
+     "seats": "Places on request"
+    }
+   ],
+   "payment": "Pay in USD by bank transfer or secure payment link. Deposit now, balance in instalments.",
+   "paymentShort": "USD by bank transfer or a secure payment link",
+   "document": {
+    "name": "Residence permit or visa",
+    "detail": "For students living outside their country of nationality",
+    "when": "At booking"
+   },
+   "timezone": "your local time",
+   "whatsapp": "+971 [NUMBER]",
+   "email": "[EMAIL]",
+   "bankDetails": "Bank: [BANK]\nAccount name: Meccademia Education Institute\nIBAN: [IBAN]\nSWIFT: [SWIFT]\nCurrency: USD\nReference: your booking reference"
+  }
+ }
 ]

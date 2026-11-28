@@ -38,7 +38,10 @@ export default async function Shell({ site, country, destinations, children, sol
         <nav className="nav" aria-label="Main navigation">
           {g.nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
         </nav>
-        <OpenButton kind="enquiry" className="enquire">{g.planButton}</OpenButton>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+          <Link href="/account" className="nav-signin">Sign in</Link>
+          <OpenButton kind="enquiry" className="enquire">{g.planButton}</OpenButton>
+        </div>
       </header>
 
       <main id="top">{children}</main>

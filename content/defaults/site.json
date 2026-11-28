@@ -466,5 +466,22 @@
     }
    ]
   }
+ },
+ "accounts": {
+  "welcome": "Everything for your summer abroad, in one place.",
+  "terms": "I have read the program details, the care and safety information and the cancellation terms. I understand that a place is reserved once the deposit is paid, and that the balance is due according to the payment schedule. [Final booking terms to be confirmed]",
+  "consent": "I give permission for {student} to take part in the Summer Abroad program in {destination} ({cohort}), to travel with the Univantage travel manager, and to follow the program rules, including the phone policy. In an emergency, I authorise the travel manager to arrange medical treatment if I cannot be reached. [Final wording to be confirmed]",
+  "allergyIntro": "Tell us about allergies and diet. We share this with every kitchen and venue.",
+  "medicalIntro": "Conditions and medicines, so the travel manager can look after your child properly.",
+  "packing": [
+   "Passport and two photocopies",
+   "Light clothing and a rain jacket",
+   "Comfortable walking shoes",
+   "Universal adaptor",
+   "Prescription medicines, in original packaging",
+   "One formal outfit for the closing ceremony"
+  ],
+  "schoolWelcome": "Track your students, share your invite link and keep families informed.",
+  "teacherRule": 10
  }
 }
