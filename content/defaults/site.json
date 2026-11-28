@@ -1,0 +1,470 @@
+{
+ "global": {
+  "brand": "Summer Abroad by Univantage",
+  "nav": [
+   {
+    "label": "Destinations",
+    "href": "/#destinations"
+   },
+   {
+    "label": "The experience",
+    "href": "/#experience"
+   },
+   {
+    "label": "Our story",
+    "href": "/our-story"
+   },
+   {
+    "label": "Care & safety",
+    "href": "/care-and-safety"
+   }
+  ],
+  "planButton": "Plan your summer",
+  "address": "Meccademia Education Institute · 209 Karama Centre, Dubai",
+  "closing": {
+   "eyebrow": "YOUR NEXT CHAPTER",
+   "title": "Let's make\n*it extraordinary.*",
+   "tagline": "Academic immersion.\nA world of possibility."
+  },
+  "footer": [
+   "© 2027 Summer Abroad by Univantage",
+   "Dates and arrangements to be confirmed",
+   "Photography & film used with permission"
+  ],
+  "talk": {
+   "eyebrow": "TALK TO US",
+   "title": "Questions?\n*Let's talk.*",
+   "text": "Speak to a counsellor who knows the programs, the universities and the paperwork. Free, with no obligation.",
+   "whatsappTitle": "Chat with us now.",
+   "whatsappText": "Quick answers on dates, fees and documents.",
+   "callTitle": "Speak to a counsellor.",
+   "callText": "A 20-minute call by phone or video to find the right program for your child.",
+   "sessionTitle": "Join a live session.",
+   "sessionText": "See the programs, meet the team and ask anything, from home."
+  },
+  "sessions": [
+   {
+    "title": "Parents’ information session",
+    "when": "Saturday [DATE] · 11:00"
+   },
+   {
+    "title": "Student Q&A with past participants",
+    "when": "Sunday [DATE] · 18:00"
+   },
+   {
+    "title": "Briefing for schools & counsellors",
+    "when": "Wednesday [DATE] · 16:00"
+   }
+  ],
+  "callTimes": [
+   "10:00",
+   "12:00",
+   "15:00",
+   "17:00",
+   "19:00"
+  ],
+  "enquiry": {
+   "eyebrow": "PLAN YOUR SUMMER",
+   "title": "Your summer abroad.",
+   "thanks": "Thank you. An adviser will be in touch within one working day."
+  }
+ },
+ "home": {
+  "seoTitle": "Summer Abroad 2027 — A Summer Beyond Ordinary | Univantage",
+  "seoDescription": "Ten-day university summer programs abroad for Grades 9–12, from India, the UAE, Nepal, Sri Lanka and Bhutan.",
+  "hero": {
+   "eyebrow": "THE SUMMER ABROAD COLLECTION · 2027",
+   "title": "A summer\n*beyond*\nordinary.",
+   "text": "Six countries. Ten days of university learning\nfor Grades 9–12. A wider world starts here.",
+   "cta": "Explore the collection",
+   "video": "/media/landmarks.mp4",
+   "poster": "/media/landmarks-poster.jpg",
+   "caption": "SINGAPORE · MALAYSIA · INDONESIA · JAPAN · CHINA · RUSSIA"
+  },
+  "film": {
+   "video": "/media/singapore-aerial.mp4",
+   "poster": "/media/singapore.jpg",
+   "eyebrow": "A WORLD OF IDEAS",
+   "title": "Six countries.\n*See what's possible.*",
+   "text": "University learning. Real-world questions.\nTen days that invite you to think differently.",
+   "caption": "SUMMER ABROAD · 2027"
+  },
+  "intro": {
+   "eyebrow": "GO SOMEWHERE. BECOME SOMEONE.",
+   "text": "The most meaningful journeys change more than your surroundings. They change the way you see. Wherever you go, *curiosity becomes a question. A question becomes an idea. And an idea becomes something you can create.*",
+   "subtext": "A subject-led academic immersion, bringing university learning, a hands-on project, industry encounters and a new culture into one considered experience.",
+   "link": "How the ten days work"
+  },
+  "statsEyebrow": "EXPERIENCE THAT TRAVELS WITH YOU",
+  "stats": [
+   {
+    "value": 19,
+    "suffix": "",
+    "label": "Years"
+   },
+   {
+    "value": 20,
+    "suffix": ",000+",
+    "label": "Students"
+   },
+   {
+    "value": 10,
+    "suffix": "",
+    "label": "Countries"
+   },
+   {
+    "value": 300,
+    "suffix": "+",
+    "label": "Schools"
+   }
+  ],
+  "why": {
+   "eyebrow": "WHY SUMMER ABROAD BY UNIVANTAGE",
+   "title": "Everything\n*that matters.*",
+   "text": "Every program, in every country, is built on the same nine promises.",
+   "items": [
+    {
+     "title": "Safety & security",
+     "text": "A travel manager with every cohort, supervised stays and a 24/7 line for parents."
+    },
+    {
+     "title": "A QS top-100 university",
+     "text": "Academic sessions on campus, taught by university faculty."
+    },
+    {
+     "title": "Capstone project",
+     "text": "Solve a real problem with your team and present it on the final day."
+    },
+    {
+     "title": "Certificate, LOR* & transcript",
+     "text": "Proof of what you learned, for your university applications."
+    },
+    {
+     "title": "Industry visit",
+     "text": "See how ideas become products, companies and careers."
+    },
+    {
+     "title": "Tours & cultural immersion",
+     "text": "Landmarks, neighbourhoods, food and the people who live there."
+    },
+    {
+     "title": "University life",
+     "text": "Lecture halls, libraries and campus dining: a taste of what comes next."
+    },
+    {
+     "title": "Volunteering",
+     "text": "Time given back to the community you visit."
+    },
+    {
+     "title": "Alumni & ambassadors",
+     "text": "Stay connected after you return, and lead as an ambassador at your school."
+    }
+   ],
+   "footnote": "*Letter of recommendation for eligible students, based on faculty assessment. University rankings per program to be confirmed."
+  },
+  "universities": {
+   "eyebrow": "A WORLD OF ACADEMIC POSSIBILITY",
+   "items": [
+    {
+     "mark": "NUS",
+     "name": "National University of Singapore",
+     "logo": ""
+    },
+    {
+     "mark": "UTokyo",
+     "name": "The University of Tokyo",
+     "logo": ""
+    },
+    {
+     "mark": "SJTU",
+     "name": "Shanghai Jiao Tong University",
+     "logo": ""
+    },
+    {
+     "mark": "UI",
+     "name": "Universitas Indonesia",
+     "logo": ""
+    },
+    {
+     "mark": "UM",
+     "name": "Universiti Malaya",
+     "logo": ""
+    },
+    {
+     "mark": "MSU",
+     "name": "Lomonosov Moscow State University",
+     "logo": ""
+    }
+   ],
+   "note": "All university names, logos and trademarks are the property of their respective owners. Their use on this website is for identification purposes only and does not imply endorsement or affiliation."
+  },
+  "rhythm": {
+   "eyebrow": "EVERY PROGRAM",
+   "title": "Ten days.\n*A wider world.*",
+   "text": "Learn with purpose. Build with your team.\nLeave room for the unexpected.",
+   "items": [
+    {
+     "title": "University immersion",
+     "tag": "5 days",
+     "text": "Develop your own perspective through discussion, hands-on work and university-student interaction. Faculty and university arrangements are confirmed for each cohort."
+    },
+    {
+     "title": "Ideas in the real world",
+     "tag": "1 day",
+     "text": "Connect academic questions to an industry setting. Ask how ideas are tested, improved and brought into use."
+    },
+    {
+     "title": "Culture & connection",
+     "tag": "2 + 3",
+     "text": "Two full-day excursions and three half-day experiences introduce the city beyond the classroom. Half-days overlap academic or industry days."
+    },
+    {
+     "title": "A project to make your own",
+     "tag": "Capstone",
+     "text": "Observe a real need, develop a prototype, test your thinking and present your solution. Take home a story about what you made and what you learned."
+    },
+    {
+     "title": "Care, throughout",
+     "tag": "Every day",
+     "text": "A trusted travel manager, local resources, rooming and supervision, dietary and allergy information, insurance, connectivity and time to rest. Confirmed provisions are shared before booking."
+    }
+   ]
+  },
+  "quote": {
+   "eyebrow": "MORE THAN A DESTINATION",
+   "title": "Come for the place.\n*Leave with possibility.*",
+   "cta": "Find your program"
+  },
+  "collection": {
+   "eyebrow": "SIX WORLDS TO DISCOVER",
+   "title": "Where will your\n*curiosity take you?*",
+   "text": "Different places. Different questions.\nThe same spirit of discovery."
+  }
+ },
+ "about": {
+  "seoTitle": "Our story | Summer Abroad by Univantage",
+  "hero": {
+   "eyebrow": "OUR STORY",
+   "title": "Go somewhere.\n*Become*\nsomeone.",
+   "text": "Summer Abroad by Univantage brings students to leading universities\nfor ten days that change how they see.",
+   "cta": "What guides us",
+   "image": "/media/students.jpg",
+   "position": "center 45%"
+  },
+  "intro": {
+   "eyebrow": "WHO WE ARE",
+   "text": "Univantage is created by Meccademia Education Institute in Dubai. For years we have worked alongside schools, students and families. *Summer Abroad is what happens when that experience meets a university campus on the other side of the world.*"
+  },
+  "principles": {
+   "eyebrow": "WHAT GUIDES US",
+   "title": "Four promises\n*to every family.*",
+   "items": [
+    {
+     "title": "Learning comes first",
+     "text": "Every program is built around real university learning and a project students make their own."
+    },
+    {
+     "title": "Care, throughout",
+     "text": "A travel manager, clear supervision and considered routines, every single day."
+    },
+    {
+     "title": "Considered, never crowded",
+     "text": "Small cohorts, a calm pace and time to rest, think and connect."
+    },
+    {
+     "title": "Honest about what is confirmed",
+     "text": "Dates, universities and provisions are confirmed in writing before any family books."
+    }
+   ]
+  },
+  "universities": {
+   "eyebrow": "A WORLD OF ACADEMIC POSSIBILITY",
+   "title": "Universities\n*in our planning.*",
+   "text": "All university names, logos and trademarks are the property of their respective owners and do not imply endorsement or affiliation."
+  },
+  "quote": {
+   "image": "/media/japan.jpg",
+   "text": "“[A line from the founder about why every student deserves to see the world.]”",
+   "by": "[FOUNDER NAME] · FOUNDER, UNIVANTAGE"
+  },
+  "schools": {
+   "eyebrow": "SCHOOLS WE WORK WITH",
+   "title": "Trusted by schools\n*across the region.*",
+   "logos": [],
+   "note": "Including partner schools from the IOF and Meccademia India Olympiad networks."
+  }
+ },
+ "care": {
+  "seoTitle": "Care & safety | Summer Abroad by Univantage",
+  "hero": {
+   "eyebrow": "CARE & SAFETY",
+   "title": "Every day,\n*looked*\nafter.",
+   "text": "How we prepare, supervise and support every student,\nfrom the first conversation to the flight home.",
+   "cta": "How it works",
+   "image": "/media/china.jpg",
+   "position": "center 55%"
+  },
+  "steps": {
+   "eyebrow": "FROM ENQUIRY TO ARRIVAL",
+   "title": "Six steps.\n*No surprises.*",
+   "text": "Every step is tracked in your family account, with an adviser a message away.",
+   "items": [
+    {
+     "title": "A conversation",
+     "text": "Talk to an adviser about your child, their interests and your departure city."
+    },
+    {
+     "title": "Reserve a place",
+     "text": "A deposit secures the place; the balance follows in instalments."
+    },
+    {
+     "title": "Documents",
+     "text": "Upload the passport and photograph, then sign the consent letter and health forms online. No printing or scanning."
+    },
+    {
+     "title": "Visa",
+     "text": "Our team prepares and tracks the visa application with you."
+    },
+    {
+     "title": "Briefing",
+     "text": "An online pre-departure briefing for students and parents, with the final itinerary and packing list."
+    },
+    {
+     "title": "Departure",
+     "text": "Students fly together with their travel manager. Families follow daily updates."
+    }
+   ]
+  },
+  "pillars": {
+   "eyebrow": "ON THE GROUND",
+   "title": "Care that\n*travels with them.*",
+   "items": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from the departure gate to the flight home."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation, nightly checks and clear curfews."
+    },
+    {
+     "title": "Phones away, minds open",
+     "text": "Focused sessions and excursions, with set times to call home."
+    },
+    {
+     "title": "Health, dietary & allergy care",
+     "text": "Every declaration shared with the people who need it."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for every student."
+    },
+    {
+     "title": "A 24/7 line for parents",
+     "text": "Answered by our team, every hour of the program."
+    }
+   ]
+  },
+  "documents": {
+   "eyebrow": "DOCUMENTS",
+   "title": "What we will\n*ask you for.*",
+   "items": [
+    {
+     "name": "Passport",
+     "detail": "Upload the bio page, valid at least six months after return",
+     "when": "At booking"
+    },
+    {
+     "name": "Passport photograph",
+     "detail": "Upload a recent photo, white background",
+     "when": "At booking"
+    },
+    {
+     "name": "Parent consent letter",
+     "detail": "Signed online in your family account, no upload needed",
+     "when": "Sign by [DATE]"
+    },
+    {
+     "name": "Allergy declaration",
+     "detail": "Food and medicine allergies, dietary needs · completed and signed online",
+     "when": "Sign by [DATE]"
+    },
+    {
+     "name": "Medical conditions form",
+     "detail": "Conditions, medicines and emergency contacts · completed and signed online",
+     "when": "Sign by [DATE]"
+    }
+   ],
+   "visa": {
+    "name": "Destination visa documents",
+    "detail": "As required for the student’s nationality and destination",
+    "when": "[DATE]"
+   }
+  },
+  "payments": {
+   "eyebrow": "PAYMENTS",
+   "title": "In your currency,\n*at your pace.*",
+   "note": "A deposit secures a place; the balance is paid in instalments before departure."
+  },
+  "refunds": {
+   "eyebrow": "CANCELLATIONS",
+   "title": "Clear terms,\n*agreed up front.*",
+   "items": [
+    {
+     "when": "More than [n] days before departure",
+     "refund": "[n]% refunded"
+    },
+    {
+     "when": "[n]–[n] days before departure",
+     "refund": "[n]%, deposit retained"
+    },
+    {
+     "when": "Fewer than [n] days before departure",
+     "refund": "No refund"
+    },
+    {
+     "when": "Visa refused",
+     "refund": "[Refund terms]"
+    }
+   ]
+  },
+  "faqs": {
+   "eyebrow": "QUESTIONS",
+   "title": "What families\n*ask us first.*",
+   "items": [
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups."
+    },
+    {
+     "q": "Can my child travel without their school?",
+     "a": "Yes. Individual students join a supervised cohort departing from their country."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Phones are put away during sessions and excursions, with set times each day to stay in touch with home."
+    },
+    {
+     "q": "How do you handle allergies and medical needs?",
+     "a": "Declarations are collected before travel and shared with every kitchen, venue and the travel manager."
+    },
+    {
+     "q": "What happens in an emergency?",
+     "a": "Families have a 24/7 emergency line, and insurance arrangements cover travel and medical needs."
+    },
+    {
+     "q": "Is the certificate from the university?",
+     "a": "Certificate arrangements are confirmed for each cohort before booking."
+    },
+    {
+     "q": "What if the visa is refused?",
+     "a": "Our refund terms set out exactly what is returned if a visa is refused. We support every application to reduce that risk."
+    },
+    {
+     "q": "How will I hear from my child?",
+     "a": "Daily updates from the travel manager in your family account and on WhatsApp, plus set call-home times."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1022 @@
+[
+ {
+  "slug": "singapore",
+  "sort": 0,
+  "published": true,
+  "data": {
+   "name": "Singapore",
+   "subject": "Leadership, innovation & design",
+   "tagline": "See what's possible.",
+   "cardImage": "/media/singapore.jpg",
+   "university": "National University of Singapore",
+   "city": "Singapore",
+   "seoTitle": "Singapore · Leadership, Innovation & Design Thinking | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · SINGAPORE",
+    "title": "Leadership,\n*innovation*\n& design thinking.",
+    "text": "Ten days in Singapore for Grades 9–12.\nLearn it on campus. Test it in the city.",
+    "image": "/media/singapore.jpg",
+    "video": "/media/singapore-aerial.mp4",
+    "alt": "Marina Bay, Singapore",
+    "position": "center 40%"
+   },
+   "overview": {
+    "eyebrow": "A CITY OF IDEAS",
+    "text": "Singapore turns ideas into reality faster than almost anywhere. For ten days, it becomes your classroom: *university mornings, real companies, a city of neighbourhoods, and a project that is entirely yours.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Leadership, innovation & design"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in Singapore",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: leadership",
+      "tag": "University",
+      "text": "Opening sessions on how leaders listen, decide and bring people with them. Teams are formed."
+     },
+     {
+      "title": "University immersion: innovation",
+      "tag": "University + half-day",
+      "text": "How new ideas take shape. In the evening, Gardens by the Bay."
+     },
+     {
+      "title": "University immersion: design thinking",
+      "tag": "University + half-day",
+      "text": "Observe, define and ideate with university students. Afternoon heritage walk through Chinatown and Kampong Glam."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in an industry setting: how ideas are tested, improved and brought into use."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "A full day exploring Sentosa and the southern islands with the group."
+     },
+     {
+      "title": "Prototype studio",
+      "tag": "University + half-day",
+      "text": "Build and test your capstone prototype. Evening at Marina Bay."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Nature and the city: a full day beyond the centre, from reserves to neighbourhoods."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Present your solution, receive feedback, and celebrate at the certificate ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to Changi and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/students.jpg",
+    "title": "Observe. Prototype.\n*Present.*",
+    "text": "Find a real need in the city, build a solution with your team, and present it on the final day."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about leadership, innovation and design, whether or not they have studied them before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include the National University of Singapore, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ },
+ {
+  "slug": "japan",
+  "sort": 1,
+  "published": true,
+  "data": {
+   "name": "Japan",
+   "subject": "Biology & longevity",
+   "tagline": "A deeper understanding of life.",
+   "cardImage": "/media/japan.jpg",
+   "university": "The University of Tokyo",
+   "city": "Tokyo, Japan",
+   "seoTitle": "Japan · Biology & Longevity | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · JAPAN",
+    "title": "Biology\n*&*\nlongevity.",
+    "text": "Ten days in Japan for Grades 9–12.\nA deeper understanding of life.",
+    "image": "/media/japan.jpg",
+    "video": "",
+    "alt": "Kyoto street and pagoda at dusk",
+    "position": "center 55%"
+   },
+   "overview": {
+    "eyebrow": "A COUNTRY THAT LIVES LONGER",
+    "text": "Japan is home to some of the longest, healthiest lives on Earth. For ten days, you explore why: *from the cell to the kitchen table, from the laboratory to the neighbourhood.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Biology & longevity"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in Japan",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: the living cell",
+      "tag": "University",
+      "text": "How cells grow, repair and age, introduced through lectures and lab demonstrations."
+     },
+     {
+      "title": "University immersion: genes & environment",
+      "tag": "University + half-day",
+      "text": "What we inherit and what we choose. Afternoon at Meiji Jingu and Harajuku."
+     },
+     {
+      "title": "University immersion: food & health",
+      "tag": "University + half-day",
+      "text": "Nutrition science and the Japanese table. Afternoon at the Tsukiji outer market."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in a health or life-science setting: how research becomes care."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Kamakura: temples, the Great Buddha and the coast."
+     },
+     {
+      "title": "Research studio",
+      "tag": "University + half-day",
+      "text": "Build your team investigation. Evening in Asakusa and Senso-ji."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Hakone and views of Mount Fuji, weather permitting."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Present your findings and celebrate at the closing ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to the airport and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/japan.jpg",
+    "title": "Ask. Investigate.\n*Explain.*",
+    "text": "Choose a question about a long, healthy life, investigate it with your team and present what you found."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about biology & longevity, whether or not they have studied it before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include The University of Tokyo, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ },
+ {
+  "slug": "china",
+  "sort": 2,
+  "published": true,
+  "data": {
+   "name": "China",
+   "subject": "An academic world in the making",
+   "tagline": "New perspectives. Extraordinary scale.",
+   "cardImage": "/media/china.jpg",
+   "university": "Shanghai Jiao Tong University",
+   "city": "Shanghai, China",
+   "seoTitle": "China · An Academic World in the Making | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · CHINA",
+    "title": "An academic\n*world*\nin the making.",
+    "text": "Ten days in China for Grades 9–12.\nNew perspectives. Extraordinary scale.",
+    "image": "/media/china.jpg",
+    "video": "",
+    "alt": "Rice terraces and a mountain village in China",
+    "position": "center 60%"
+   },
+   "overview": {
+    "eyebrow": "A NEW CENTRE OF GRAVITY",
+    "text": "Few places are building universities, cities and research at China’s pace. For ten days, you see that scale up close: *the campuses, the ideas, and the centuries of culture underneath.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Research at scale"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in China",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: a campus at scale",
+      "tag": "University",
+      "text": "How a leading university organises research, teaching and discovery."
+     },
+     {
+      "title": "University immersion: science & the city",
+      "tag": "University + half-day",
+      "text": "Engineering, data and urban life. Evening on the Bund."
+     },
+     {
+      "title": "University immersion: ideas across cultures",
+      "tag": "University + half-day",
+      "text": "Working and thinking across cultures. Afternoon at Yu Garden."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in an industry setting where research meets manufacturing and design."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Suzhou: classical gardens and canals."
+     },
+     {
+      "title": "Project studio",
+      "tag": "University + half-day",
+      "text": "Develop your team proposal. Afternoon at the Shanghai Museum."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Zhujiajiao water town and the Shanghai countryside."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Present your proposal and celebrate at the closing ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to the airport and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/china.jpg",
+    "title": "Observe. Compare.\n*Propose.*",
+    "text": "Study one challenge of a fast-growing city, compare solutions with your team and propose your own."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about research at scale, whether or not they have studied it before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include Shanghai Jiao Tong University, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ },
+ {
+  "slug": "indonesia",
+  "sort": 3,
+  "published": true,
+  "data": {
+   "name": "Indonesia",
+   "subject": "Integrated sciences",
+   "tagline": "Big questions. Shared possibilities.",
+   "cardImage": "/media/indonesia.jpg",
+   "university": "Universitas Indonesia",
+   "city": "Jakarta, Indonesia",
+   "seoTitle": "Indonesia · Integrated Sciences | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · INDONESIA",
+    "title": "Integrated\n*sciences.*",
+    "text": "Ten days in Indonesia for Grades 9–12.\nBig questions. Shared possibilities.",
+    "image": "/media/indonesia.jpg",
+    "video": "",
+    "alt": "Lake temple in Bali, Indonesia",
+    "position": "center 35%"
+   },
+   "overview": {
+    "eyebrow": "WHERE THE SCIENCES MEET",
+    "text": "Seventeen thousand islands, volcanoes, reefs and rainforests make Indonesia a living laboratory. For ten days, *biology, chemistry, earth science and physics come together around questions that matter.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Integrated sciences"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in Indonesia",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: one planet, many sciences",
+      "tag": "University",
+      "text": "How the sciences overlap, introduced through lectures and lab work."
+     },
+     {
+      "title": "University immersion: earth & ocean",
+      "tag": "University + half-day",
+      "text": "Volcanoes, reefs and climate. Afternoon in the old town of Kota Tua."
+     },
+     {
+      "title": "University immersion: life & chemistry",
+      "tag": "University + half-day",
+      "text": "Biodiversity and the chemistry behind it. Afternoon at the National Museum."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in a science or environmental setting: from research to real use."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Bogor Botanical Gardens, one of the oldest in Asia."
+     },
+     {
+      "title": "Science studio",
+      "tag": "University + half-day",
+      "text": "Build and test your team project. Evening cultural performance."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "A day by the sea exploring coastal ecosystems."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Share your solution and celebrate at the closing ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to the airport and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/indonesia.jpg",
+    "title": "Connect. Test.\n*Share.*",
+    "text": "Bring several sciences to one real problem, test your idea with your team and share your solution."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about integrated sciences, whether or not they have studied it before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include Universitas Indonesia, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ },
+ {
+  "slug": "malaysia",
+  "sort": 4,
+  "published": true,
+  "data": {
+   "name": "Malaysia",
+   "subject": "Physics & astronomy · proposed",
+   "tagline": "Look further. Ask bigger questions.",
+   "cardImage": "/media/malaysia.jpg",
+   "university": "Universiti Malaya",
+   "city": "Kuala Lumpur, Malaysia",
+   "seoTitle": "Malaysia · Physics & Astronomy | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · MALAYSIA",
+    "title": "Physics\n*&*\nastronomy.",
+    "text": "Ten days in Malaysia for Grades 9–12. Proposed for 2027.\nLook further. Ask bigger questions.",
+    "image": "/media/malaysia.jpg",
+    "video": "",
+    "alt": "Petronas Towers, Kuala Lumpur",
+    "position": "center 45%"
+   },
+   "overview": {
+    "eyebrow": "LOOK FURTHER",
+    "text": "From the laws that hold a skyscraper up to the light of distant stars, physics explains the world at every scale. In Malaysia, *you study it on campus, see it in the city and look up at the night sky.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Physics & astronomy"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in Malaysia",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: forces & motion",
+      "tag": "University",
+      "text": "The physics of everyday things, through lectures and experiments."
+     },
+     {
+      "title": "University immersion: light & the universe",
+      "tag": "University + half-day",
+      "text": "Optics, telescopes and the night sky. Afternoon at the National Planetarium."
+     },
+     {
+      "title": "University immersion: physics of the city",
+      "tag": "University + half-day",
+      "text": "How towers stand and bridges hold. Evening at KLCC and the twin towers."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in an engineering or technology setting: physics at work."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Malacca: a UNESCO World Heritage city on the straits."
+     },
+     {
+      "title": "Physics studio",
+      "tag": "University + half-day",
+      "text": "Build and test your team model. Afternoon at Batu Caves."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Putrajaya and a dark-sky evening, weather permitting."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Present your model and celebrate at the closing ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to the airport and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/malaysia.jpg",
+    "title": "Measure. Model.\n*Present.*",
+    "text": "Take a measurement of the real world, build a model with your team and present what it tells you."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about physics & astronomy, whether or not they have studied it before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include Universiti Malaya, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ },
+ {
+  "slug": "russia",
+  "sort": 5,
+  "published": true,
+  "data": {
+   "name": "Russia",
+   "subject": "Chemistry & modern medicines",
+   "tagline": "Discover the science of transformation.",
+   "cardImage": "/media/russia.jpg",
+   "university": "Lomonosov Moscow State University",
+   "city": "Moscow, Russia",
+   "seoTitle": "Russia · Chemistry & Modern Medicines | Summer Abroad by Univantage",
+   "hero": {
+    "eyebrow": "THE SUMMER ABROAD COLLECTION 2027 · RUSSIA",
+    "title": "Chemistry\n*&*\nmodern medicines.",
+    "text": "Ten days in Russia for Grades 9–12.\nDiscover the science of transformation.",
+    "image": "/media/russia.jpg",
+    "video": "",
+    "alt": "Saint Basil’s Cathedral, Moscow",
+    "position": "center 30%"
+   },
+   "overview": {
+    "eyebrow": "THE SCIENCE OF TRANSFORMATION",
+    "text": "Chemistry is how one thing becomes another, and how a molecule becomes a medicine. In Moscow, *you follow that journey through university laboratories, history and a city built on science.*"
+   },
+   "facts": [
+    {
+     "k": "Duration",
+     "v": "10 days"
+    },
+    {
+     "k": "For",
+     "v": "Grades 9–12"
+    },
+    {
+     "k": "Focus",
+     "v": "Chemistry & modern medicines"
+    },
+    {
+     "k": "Departing from",
+     "v": "UAE & India"
+    }
+   ],
+   "days": {
+    "intro": "Five university days, one day in industry, two full-day excursions and three half-day experiences, ending with a project you present.",
+    "items": [
+     {
+      "title": "Arrive in Russia",
+      "tag": "Arrival",
+      "text": "Group flight with your travel manager, check-in, a welcome dinner and orientation."
+     },
+     {
+      "title": "University immersion: molecules & reactions",
+      "tag": "University",
+      "text": "How substances change, through lectures and laboratory demonstrations."
+     },
+     {
+      "title": "University immersion: from molecule to medicine",
+      "tag": "University + half-day",
+      "text": "How medicines are discovered and made safe. Evening on Red Square."
+     },
+     {
+      "title": "University immersion: the body’s chemistry",
+      "tag": "University + half-day",
+      "text": "Biochemistry and how medicines act in the body. Afternoon on the Moscow metro."
+     },
+     {
+      "title": "Ideas in the real world",
+      "tag": "Industry",
+      "text": "A day in a pharmaceutical or research setting: from lab to patient."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Sergiev Posad, a historic town of monasteries and craft."
+     },
+     {
+      "title": "Laboratory studio",
+      "tag": "University + half-day",
+      "text": "Develop your team investigation. Afternoon at the Kremlin and its museums."
+     },
+     {
+      "title": "Full-day excursion",
+      "tag": "Excursion",
+      "text": "Kolomna and the countryside beyond Moscow."
+     },
+     {
+      "title": "Capstone presentations",
+      "tag": "University",
+      "text": "Explain your findings and celebrate at the closing ceremony."
+     },
+     {
+      "title": "Return home",
+      "tag": "Departure",
+      "text": "Transfer to the airport and the group flight home."
+     }
+    ]
+   },
+   "capstone": {
+    "image": "/media/russia.jpg",
+    "title": "Hypothesise. Test.\n*Explain.*",
+    "text": "Follow one medicine from molecule to patient, investigate it with your team and explain how it works."
+   },
+   "care": [
+    {
+     "title": "A trusted travel manager",
+     "text": "With the cohort from departure to return."
+    },
+    {
+     "title": "Rooming & supervision",
+     "text": "Supervised accommodation with clear routines."
+    },
+    {
+     "title": "Dietary & allergy care",
+     "text": "Shared in advance with every venue."
+    },
+    {
+     "title": "Insurance",
+     "text": "Travel and medical cover arranged for each student."
+    },
+    {
+     "title": "Connectivity",
+     "text": "Students stay reachable, with set times to call home."
+    },
+    {
+     "title": "Time to rest",
+     "text": "A considered pace, with space in every day."
+    }
+   ],
+   "included": [
+    "Return group flights",
+    "Airport transfers",
+    "Accommodation",
+    "Daily meals",
+    "University sessions",
+    "Industry day",
+    "Excursions & entry tickets",
+    "Insurance & visa support",
+    "Travel manager",
+    "Certificate of participation"
+   ],
+   "faqs": [
+    {
+     "q": "Who is this program for?",
+     "a": "Students in Grades 9 to 12 who are curious about chemistry & modern medicines, whether or not they have studied it before."
+    },
+    {
+     "q": "Who travels with the students?",
+     "a": "A trusted travel manager travels with every cohort, and school teachers join school groups. Supervision and rooming arrangements are confirmed before booking."
+    },
+    {
+     "q": "Which university hosts the program?",
+     "a": "Faculty and university arrangements are confirmed for each cohort. Universities featured in our planning include Lomonosov Moscow State University, subject to confirmation."
+    },
+    {
+     "q": "Are phones allowed?",
+     "a": "Students focus fully during sessions and excursions, with set times to stay in touch with home. Connectivity is arranged for every student."
+    },
+    {
+     "q": "What about food and allergies?",
+     "a": "Dietary and allergy information is collected before travel and shared with every kitchen and venue."
+    },
+    {
+     "q": "How are fees paid?",
+     "a": "A deposit secures your place, with the balance in instalments before departure. Payment options depend on the country you apply from."
+    }
+   ],
+   "fees": {}
+  }
+ }
+]
