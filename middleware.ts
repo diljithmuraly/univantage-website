@@ -18,7 +18,7 @@ export async function middleware(req: NextRequest) {
   // 2. Keep the editor's Supabase session fresh and keep /admin private.
   const path = req.nextUrl.pathname;
   if (path.startsWith('/admin') && process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!, {
       cookies: {
         getAll: () => req.cookies.getAll(),
         setAll: (list) => {

@@ -22,6 +22,9 @@ Next.js (App Router) website with a built-in content editor, using **Supabase** 
 
 ## 2. Vercel (about 5 minutes)
 
+> Shortcut: on Vercel's "New Project" screen, **Add** the Supabase integration. It creates the Supabase project and fills in the Supabase URL and key for you (either `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` works). You then only add `PREVIEW_SECRET` and `NEXT_PUBLIC_SITE_URL`, and still run the two SQL files in Supabase.
+
+
 1. Push this folder to a GitHub repository, then in [vercel.com](https://vercel.com) **Add New → Project** and import it. Framework: Next.js (detected automatically).
 2. **Environment variables** (see `.env.example`):
    | Name | Value |
