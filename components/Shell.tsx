@@ -17,7 +17,7 @@ const WaIcon = () => (
 export function Lockup({ dark }: { dark?: boolean }) {
   return (
     <Link href="/" className="lockup" aria-label="Summer Abroad by Univantage">
-      <img src={dark ? '/media/logo-ink.png' : '/media/logo-white.png'} alt="Univantage" width={180} height={26} />
+      <img src={dark ? "/media/logo-ink.png" : "/media/logo-white.png"} alt="Univantage" width={148} height={26} />
       <span style={{ borderColor: dark ? 'rgba(23,42,58,.3)' : 'rgba(247,242,232,.5)' }}>SUMMER<br />ABROAD</span>
     </Link>
   );
