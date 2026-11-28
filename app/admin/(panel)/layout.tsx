@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import SideLink from '@/components/admin/SideLink';
 import { requireAdmin, signOut } from '../actions';
 import { SITE_SCHEMAS } from '@/lib/schemas';
 
@@ -11,18 +11,18 @@ export default async function Panel({ children }: { children: React.ReactNode })
       <aside className="admin-side">
         <img src="/media/logo-white.png" alt="Univantage" />
         <span className="tag">WEBSITE EDITOR</span>
-        <Link href="/admin">Dashboard</Link>
-        <Link href="/admin/enquiries">Enquiries</Link>
+        <SideLink href="/admin">Dashboard</SideLink>
+        <SideLink href="/admin/enquiries">Enquiries</SideLink>
         <span className="sep">FAMILIES &amp; SCHOOLS</span>
-        <Link href="/admin/bookings">Bookings</Link>
-        <Link href="/admin/cohorts">Cohorts &amp; booking</Link>
-        <Link href="/admin/schools">Schools</Link>
+        <SideLink href="/admin/bookings">Bookings</SideLink>
+        <SideLink href="/admin/cohorts">Cohorts &amp; booking</SideLink>
+        <SideLink href="/admin/schools">Schools</SideLink>
         <span className="sep">PAGES</span>
-        {Object.entries(SITE_SCHEMAS).map(([k, s]) => <Link key={k} href={`/admin/pages/${k}`}>{s.title}</Link>)}
+        {Object.entries(SITE_SCHEMAS).map(([k, s]) => <SideLink key={k} href={`/admin/pages/${k}`}>{s.title}</SideLink>)}
         <span className="sep">PROGRAMS</span>
-        <Link href="/admin/destinations">Destinations</Link>
-        <Link href="/admin/countries">Countries, fees &amp; dates</Link>
-        <Link href="/admin/media">Media library</Link>
+        <SideLink href="/admin/destinations">Destinations</SideLink>
+        <SideLink href="/admin/countries">Countries, fees &amp; dates</SideLink>
+        <SideLink href="/admin/media">Media library</SideLink>
         <span className="sep">{user.email}</span>
         <a href="/" target="_blank" rel="noopener">Open website ↗</a>
         <form action={signOut}><button className="navlink" type="submit">Sign out</button></form>

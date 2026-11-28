@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { requireAdmin, setPreview } from '../actions';
@@ -47,7 +48,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <option value="">My real location</option>
           {ALL_CODES.map((c) => <option key={c} value={c}>{c === 'INTL' ? 'International (all other countries)' : c}</option>)}
         </select>
-        <button className="a-ghost">Apply</button>
+        <SubmitButton className="a-ghost">Apply</SubmitButton>
         {preview && <><span className="a-pill new">Previewing {preview}</span><a className="a-link" href="/" target="_blank" rel="noopener">Open the website ↗</a></>}
       </form>
       {sp.preview === 'nosecret' && <p className="a-note">Preview needs a secret: add <code>PREVIEW_SECRET</code> in Vercel → Settings → Environment Variables, then redeploy.</p>}

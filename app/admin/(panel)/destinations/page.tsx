@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import Link from 'next/link';
 import { requireAdmin, createDestination } from '../../actions';
 
@@ -25,7 +26,7 @@ export default async function Destinations() {
       </div>
       <form action={createDestination} className="a-filters">
         <input name="name" placeholder="New destination, e.g. South Africa" required />
-        <button className="a-btn">Add destination</button>
+        <SubmitButton className="a-btn">Add destination</SubmitButton>
         <span className="small muted">It starts hidden, as a copy of the first destination, so you can edit before it goes live.</span>
       </form>
     </>

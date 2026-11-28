@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import Link from 'next/link';
 import { requireAdmin } from '../../actions';
 import { money, dateText } from '@/lib/account';
@@ -28,7 +29,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
         <input name="q" placeholder="Booking reference" defaultValue={sp.q} />
         <select name="status" defaultValue={sp.status || ''}><option value="">Any status</option>{['reserved', 'confirmed', 'cancelled', 'completed'].map((x) => <option key={x}>{x}</option>)}</select>
         <select name="country" defaultValue={sp.country || ''}><option value="">All countries</option>{['IN', 'AE', 'NP', 'LK', 'BT', 'INTL'].map((x) => <option key={x}>{x}</option>)}</select>
-        <button className="a-ghost">Filter</button>
+        <SubmitButton className="a-ghost">Filter</SubmitButton>
       </form>
       {error && <p className="a-note">{error.message}</p>}
       <table className="a-table">

@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import { requireAdmin, updateEnquiry } from '../../actions';
 
 const KINDS: Record<string, string> = { enquiry: 'Enquiry', call: 'Counselling call', session: 'Info session' };
@@ -23,7 +24,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
         <select name="kind" defaultValue={sp.kind || ''}><option value="">All types</option>{Object.entries(KINDS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select name="status" defaultValue={sp.status || ''}><option value="">Any status</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
         <select name="country" defaultValue={sp.country || ''}><option value="">All countries</option>{['IN', 'AE', 'NP', 'LK', 'BT', 'INTL'].map((c) => <option key={c}>{c}</option>)}</select>
-        <button className="a-ghost">Filter</button>
+        <SubmitButton className="a-ghost">Filter</SubmitButton>
         <a className="a-link" href={`/admin/enquiries/export${qs ? `?${qs}` : ''}`}>Download CSV</a>
       </form>
       {error && <p className="a-note">{error.message}</p>}
@@ -52,7 +53,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
                   <input type="hidden" name="id" value={e.id} />
                   <select name="status" defaultValue={e.status}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
                   <input name="notes" defaultValue={e.notes || ''} placeholder="Notes" />
-                  <button className="a-ghost" style={{ justifySelf: 'start', padding: '6px 14px' }}>Save</button>
+                  <SubmitButton className="a-ghost" style={{ justifySelf: 'start', padding: '6px 14px' }}>Save</SubmitButton>
                 </form>
               </td>
             </tr>

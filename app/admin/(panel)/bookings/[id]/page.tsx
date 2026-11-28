@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '../../../actions';
@@ -36,7 +37,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
         <label>Booking <select name="status" defaultValue={b.status}>{['reserved', 'confirmed', 'cancelled', 'completed'].map((x) => <option key={x}>{x}</option>)}</select></label>
         <label>Visa <select name="visa_status" defaultValue={b.visa_status}>{['not_started', 'preparing', 'submitted', 'approved', 'refused', 'not_required'].map((x) => <option key={x} value={x}>{x.replace('_', ' ')}</option>)}</select></label>
         <input name="admin_notes" defaultValue={b.admin_notes || ''} placeholder="Staff notes (not shown to family)" style={{ flex: 1, minWidth: 220 }} />
-        <button className="a-btn">Save</button>
+        <SubmitButton className="a-btn">Save</SubmitButton>
       </form>
 
       <h2 style={{ fontSize: 18, margin: '30px 0 12px' }}>Payments</h2>
@@ -57,7 +58,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
                   </div>
                   <input name="gateway_ref" defaultValue={p.gateway_ref || ''} placeholder="Reference (bank or gateway)" />
                   <input name="link_url" defaultValue={p.link_url || ''} placeholder="Payment link for the family (optional)" />
-                  <button className="a-ghost" style={{ justifySelf: 'start', padding: '6px 14px' }}>Save</button>
+                  <SubmitButton className="a-ghost" style={{ justifySelf: 'start', padding: '6px 14px' }}>Save</SubmitButton>
                 </form>
               </td>
             </tr>
@@ -67,7 +68,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
       <form action={addPayment} className="a-filters" style={{ marginTop: 10 }}>
         <input type="hidden" name="booking" value={b.id} /><input type="hidden" name="currency" value={b.currency} />
         <input name="label" placeholder="Extra payment, e.g. Visa fee" /><input name="amount" placeholder="Amount" inputMode="decimal" /><input type="date" name="due_date" />
-        <button className="a-ghost">Add payment</button>
+        <SubmitButton className="a-ghost">Add payment</SubmitButton>
       </form>
 
       <h2 style={{ fontSize: 18, margin: '30px 0 12px' }}>Documents</h2>
@@ -82,7 +83,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
                   <input type="hidden" name="id" value={d.id} /><input type="hidden" name="booking" value={b.id} />
                   <select name="status" defaultValue={d.status}><option value="uploaded">To check</option><option value="verified">Verified</option><option value="rejected">Ask to re-upload</option></select>
                   <input name="review_note" defaultValue={d.review_note || ''} placeholder="Note to family (if re-upload)" />
-                  <button className="a-ghost" style={{ padding: '6px 14px' }}>Save</button>
+                  <SubmitButton className="a-ghost" style={{ padding: '6px 14px' }}>Save</SubmitButton>
                 </form>
               </td>
             </tr>
@@ -115,7 +116,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
         <input type="hidden" name="scope" value="booking" /><input type="hidden" name="target" value={b.id} /><input type="hidden" name="back" value={`/admin/bookings/${b.id}`} />
         <label className="ed-field"><span>Subject</span><input name="title" required /></label>
         <label className="ed-field"><span>Message</span><textarea name="body" rows={3} required /></label>
-        <div><button className="a-ghost">Post to their account</button></div>
+        <div><SubmitButton className="a-ghost">Post to their account</SubmitButton></div>
       </form>
     </>
   );

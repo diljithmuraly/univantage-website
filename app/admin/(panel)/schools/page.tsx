@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import { requireAdmin } from '../../actions';
 import { setSchoolStatus } from '../../ops-actions';
 import { dateText } from '@/lib/account';
@@ -28,8 +29,8 @@ export default async function Schools() {
               <td><span className={`a-pill${s.status === 'approved' ? ' new' : ''}`}>{s.status}</span></td>
               <td>
                 <div style={{ display: 'flex', gap: 6 }}>
-                  {s.status !== 'approved' && <form action={setSchoolStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="status" value="approved" /><button className="a-btn" style={{ padding: '7px 14px' }}>Approve</button></form>}
-                  {s.status !== 'rejected' && <form action={setSchoolStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="status" value="rejected" /><button className="a-ghost" style={{ padding: '6px 12px' }}>{s.status === 'approved' ? 'Suspend' : 'Decline'}</button></form>}
+                  {s.status !== 'approved' && <form action={setSchoolStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="status" value="approved" /><SubmitButton className="a-btn" style={{ padding: '7px 14px' }}>Approve</SubmitButton></form>}
+                  {s.status !== 'rejected' && <form action={setSchoolStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="status" value="rejected" /><SubmitButton className="a-ghost" style={{ padding: '6px 12px' }}>{s.status === 'approved' ? 'Suspend' : 'Decline'}</SubmitButton></form>}
                 </div>
               </td>
             </tr>

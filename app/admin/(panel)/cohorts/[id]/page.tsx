@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/ui/SubmitButton';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '../../../actions';
@@ -47,7 +48,7 @@ export default async function EditCohort({ params, searchParams }: { params: Pro
             </div>
           ))}
         </div>
-        <div><button className="a-btn">Save cohort</button></div>
+        <div><SubmitButton className="a-btn">Save cohort</SubmitButton></div>
       </form>
 
       {!isNew && (
@@ -63,7 +64,7 @@ export default async function EditCohort({ params, searchParams }: { params: Pro
             <label className="ed-field"><span>From</span><input name="author" defaultValue="Univantage travel manager" /></label>
             <label className="ed-field"><span>Subject</span><input name="title" required /></label>
             <label className="ed-field"><span>Message</span><textarea name="body" rows={4} required /></label>
-            <div><button className="a-ghost">Post update</button></div>
+            <div><SubmitButton className="a-ghost">Post update</SubmitButton></div>
           </form>
         </>
       )}
