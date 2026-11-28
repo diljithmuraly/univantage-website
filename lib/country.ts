@@ -4,6 +4,10 @@ export const ALL_CODES: CountryCode[] = [...MARKETS, 'INTL'];
 
 export const COUNTRY_HEADER = 'x-uv-country';
 export const PREVIEW_COOKIE = 'uv_preview';
+export const PREVIEW_HEADER = 'x-uv-preview';
+
+/** Secret used to sign the staff preview cookie. Falls back to secrets the Vercel–Supabase integration already sets. */
+export const previewSecret = () => process.env.PREVIEW_SECRET || process.env.SUPABASE_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 /** Map an ISO country (from Vercel's x-vercel-ip-country header) to a site market. */
 export function toMarket(iso: string | null | undefined): CountryCode {

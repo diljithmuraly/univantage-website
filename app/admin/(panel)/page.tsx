@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { requireAdmin, setPreview } from '../actions';
-import { PREVIEW_COOKIE, readPreview, ALL_CODES } from '@/lib/country';
+import { PREVIEW_COOKIE, readPreview, previewSecret, ALL_CODES } from '@/lib/country';
 import { SITE_SCHEMAS } from '@/lib/schemas';
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
+  const sp = await searchParams;
   const { db } = await requireAdmin();
   const since = new Date(Date.now() - 7 * 864e5).toISOString();
   const [{ count: newCount }, { count: weekCount }, { data: recent }] = await Promise.all([
@@ -12,7 +13,7 @@ export default async function Dashboard() {
     db.from('enquiries').select('id', { count: 'exact', head: true }).gte('created_at', since),
     db.from('enquiries').select('id, created_at, kind, name, country, interest').order('created_at', { ascending: false }).limit(6)
   ]);
-  const preview = await readPreview((await cookies()).get(PREVIEW_COOKIE)?.value, process.env.PREVIEW_SECRET);
+  const preview = await readPreview((await cookies()).get(PREVIEW_COOKIE)?.value, previewSecret());
 
   return (
     <>
@@ -41,8 +42,9 @@ export default async function Dashboard() {
           {ALL_CODES.map((c) => <option key={c} value={c}>{c === 'INTL' ? 'International (all other countries)' : c}</option>)}
         </select>
         <button className="a-ghost">Apply</button>
-        {preview && <span className="a-pill">Previewing {preview}</span>}
+        {preview && <><span className="a-pill new">Previewing {preview}</span><a className="a-link" href="/" target="_blank" rel="noopener">Open the website ↗</a></>}
       </form>
+      {sp.preview === 'nosecret' && <p className="a-note">Preview needs a secret: add <code>PREVIEW_SECRET</code> in Vercel → Settings → Environment Variables, then redeploy.</p>}
 
       <h2 style={{ fontSize: 18, margin: '30px 0 12px' }}>Latest enquiries</h2>
       <table className="a-table">

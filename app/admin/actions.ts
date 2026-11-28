@@ -3,7 +3,7 @@ import { revalidateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { CONTENT_TAG } from '@/lib/content';
-import { PREVIEW_COOKIE, isCode, signPreview } from '@/lib/country';
+import { PREVIEW_COOKIE, isCode, previewSecret, signPreview } from '@/lib/country';
 import { serverClient } from '@/lib/supabase';
 import { SITE_SCHEMAS } from '@/lib/schemas';
 
@@ -98,11 +98,14 @@ export async function setPreview(form: FormData) {
   await guard();
   const code = String(form.get('code') || '');
   const store = await cookies();
-  if (isCode(code) && process.env.PREVIEW_SECRET) {
-    store.set(PREVIEW_COOKIE, await signPreview(code, process.env.PREVIEW_SECRET), { httpOnly: true, sameSite: 'lax', secure: true, path: '/', maxAge: 60 * 60 * 8 });
-  } else {
-    store.delete(PREVIEW_COOKIE);
+  const secret = previewSecret();
+  if (isCode(code)) {
+    if (!secret) redirect('/admin?preview=nosecret');
+    store.set(PREVIEW_COOKIE, await signPreview(code, secret), { httpOnly: true, sameSite: 'lax', secure: true, path: '/', maxAge: 60 * 60 * 8 });
+    redirect(`/admin?preview=${code}`);
   }
+  store.delete(PREVIEW_COOKIE);
+  redirect('/admin?preview=off');
 }
 
 export async function signOut() {

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { UiProvider, OpenButton } from './ui';
 import Dialogs from './Dialogs';
 import { rich } from '@/lib/rich';
-import { whatsappLink, type Country, type Destination, type Site } from '@/lib/content';
+import { getPreview, whatsappLink, type Country, type Destination, type Site } from '@/lib/content';
 
 type Props = { site: Site; country: Country; destinations: Destination[]; children: ReactNode; solidHeader?: boolean; hideTalk?: boolean };
 
@@ -23,12 +23,16 @@ export function Lockup({ dark }: { dark?: boolean }) {
   );
 }
 
-export default function Shell({ site, country, destinations, children, solidHeader, hideTalk }: Props) {
+export default async function Shell({ site, country, destinations, children, solidHeader, hideTalk }: Props) {
+  const preview = await getPreview();
   const g = site.global;
   const t = g.talk;
   const wa = whatsappLink(country.whatsapp);
   return (
     <UiProvider>
+      {preview && (
+        <a href="/admin" className="preview-bar">Staff preview: you are seeing the site as a visitor from <b>{country.name}</b>. Change or stop in the editor →</a>
+      )}
       <header className={`site-header${solidHeader ? ' solid' : ''}`}>
         <Lockup dark={solidHeader} />
         <nav className="nav" aria-label="Main navigation">

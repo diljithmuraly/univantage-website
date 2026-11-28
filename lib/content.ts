@@ -4,7 +4,7 @@ import { cache } from 'react';
 import siteDefaults from '@/content/defaults/site.json';
 import countryDefaults from '@/content/defaults/countries.json';
 import destinationDefaults from '@/content/defaults/destinations.json';
-import { COUNTRY_HEADER, isCode, type CountryCode } from './country';
+import { COUNTRY_HEADER, PREVIEW_HEADER, isCode, type CountryCode } from './country';
 import { hasSupabase, publicClient } from './supabase';
 
 export type Site = typeof siteDefaults;
@@ -69,10 +69,14 @@ export async function getMarket(): Promise<CountryCode> {
   return isCode(c) ? c : 'INTL';
 }
 
+export async function getPreview() {
+  return (await headers()).get(PREVIEW_HEADER);
+}
+
 export async function getPageData() {
-  const [{ site, countries, destinations }, market] = await Promise.all([getContent(), getMarket()]);
+  const [{ site, countries, destinations }, market, preview] = await Promise.all([getContent(), getMarket(), getPreview()]);
   const country = countries.find((c) => c.code === market) || countries.find((c) => c.code === 'INTL') || countries[0];
-  return { site, country, countries, destinations: destinations.filter((d) => d.published) };
+  return { site, country, countries, destinations: destinations.filter((d) => d.published), preview };
 }
 
 export function feeFor(dest: DestinationData, country: Country) {

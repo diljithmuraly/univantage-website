@@ -1,18 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
-import { COUNTRY_HEADER, PREVIEW_COOKIE, readPreview, toMarket, isCode } from '@/lib/country';
+import { COUNTRY_HEADER, PREVIEW_COOKIE, PREVIEW_HEADER, previewSecret, readPreview, toMarket, isCode } from '@/lib/country';
 
 export async function middleware(req: NextRequest) {
   // 1. Work out the visitor's market. There is no country picker on the site:
   //    Vercel tells us where the request comes from; staff can preview other markets
   //    with a signed cookie set from the editor.
-  const preview = await readPreview(req.cookies.get(PREVIEW_COOKIE)?.value, process.env.PREVIEW_SECRET);
+  const preview = await readPreview(req.cookies.get(PREVIEW_COOKIE)?.value, previewSecret());
   const geo = req.headers.get('x-vercel-ip-country');
   const dev = isCode(process.env.DEV_COUNTRY) ? process.env.DEV_COUNTRY : 'INTL';
   const market = preview || (geo ? toMarket(geo) : dev);
 
   const headers = new Headers(req.headers);
   headers.set(COUNTRY_HEADER, market);
+  if (preview) headers.set(PREVIEW_HEADER, preview); else headers.delete(PREVIEW_HEADER);
   let res = NextResponse.next({ request: { headers } });
 
   // 2. Keep the editor's Supabase session fresh and keep /admin private.
