@@ -98,7 +98,7 @@ em { font-style: normal; color: var(--bronze); }
 .ruled { border-top: 1px solid var(--bronze); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .on-dark .ruled { border-top-color: rgba(217,190,135,.55); }
 
-.stat-num { font-size: clamp(56px, 5.6vw, 100px); color: var(--green); line-height: 1.15; letter-spacing: -0.06em; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-num { font-size: clamp(48px, 5vw, 88px); color: var(--ink); line-height: 1.15; letter-spacing: -0.06em; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat-label { font-size: 17px; letter-spacing: 0.04em; color: var(--muted); }
 @property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }
 .count { --n: 0; counter-reset: num var(--n); animation: count 2.2s cubic-bezier(.2,.7,.2,1) both; }
